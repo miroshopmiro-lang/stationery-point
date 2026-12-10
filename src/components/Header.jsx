@@ -4,6 +4,8 @@ import { STORE, waLink } from '../lib/utils';
 import CtaLink from './CtaLink';
 import { WhatsAppIcon, SearchIcon, MenuIcon, CloseIcon } from './icons';
 import AskBox from './AskBox';
+import { SantaHat, CandyStripe } from './SeasonMarks';
+import { isXmas } from '../data/christmas';
 
 /*
  * HEADER, copied from hobbycraft.co.uk, measured live at 375px on 17 Aug 2026.
@@ -24,6 +26,8 @@ import AskBox from './AskBox';
 
 const nav = [
   { to: '/', label: 'Home' },
+  // Christmas 2026: first, like hobbycraft and smiggle. Remove after the season.
+  { to: '/christmas', label: 'Christmas' },
   { to: '/catalog', label: 'Shop Catalog' },
   { to: '/corporate-diaries-kochi', label: '2027 Diaries' },
   { to: '/about', label: 'About Us' },
@@ -35,6 +39,8 @@ const nav = [
 const categoryNav = [
   // Was ?collection=school-kits, nothing reads that param, so it silently rendered the
   // whole catalogue. No kit SKU exists yet, so it goes to the enquiry flow.
+  // Christmas 2026: first item, as on hobbycraft.co.uk and smiggle. Remove after the season.
+  { label: 'Christmas', to: '/christmas' },
   { label: 'School kits', to: 'wa:school-kits' },
   { label: 'Stationery', to: '/catalog?category=stationery' },
   { label: 'Art supplies', to: '/catalog?category=art-supplies' },
@@ -49,7 +55,9 @@ const categoryNav = [
 ];
 
 // flyingtiger.com rotates three claims in its announcement bar. Same count, our claims.
+// Christmas 2026: the first claim is the season's; the rest stay true all year.
 const announcements = [
+  ...(isXmas ? ['Christmas range now in store'] : []),
   'Below MRP every day',
   `${STORE.rating}★ from ${STORE.reviewCount} Google reviews`,
   'Bulk rates for schools & offices',
@@ -116,14 +124,19 @@ export default function Header() {
     <header className="sticky top-0 z-50 bg-white">
       {/* 1, Announcement bar. flyingtiger.com: full-bleed dark, 34px @375, centred white text. */}
       {noticeOpen && (
-        <div className="relative text-white border-b-[3px] border-[#FFC107]" style={{ background: 'linear-gradient(90deg,#241F6B 0%,#3A34A8 50%,#241F6B 100%)' }}>
+        <div
+          className={'relative text-white ' + (isXmas ? '' : 'border-b-[3px] border-[#FFC107]')}
+          style={{ background: isXmas
+            ? 'linear-gradient(90deg,#0B3B2D 0%,#14634B 50%,#0B3B2D 100%)'
+            : 'linear-gradient(90deg,#241F6B 0%,#3A34A8 50%,#241F6B 100%)' }}
+        >
           <p
             className="h-[34px] flex items-center justify-center px-10 text-center text-[12px] leading-none font-medium"
             aria-live="polite"
           >
-            <span className="text-[#FFC107] mr-2" aria-hidden="true">✦</span>
+            <span className={(isXmas ? "text-[#E3C46B]" : "text-[#FFC107]") + " mr-2"} aria-hidden="true">✦</span>
             {announcements[claim]}
-            <span className="text-[#FFC107] ml-2" aria-hidden="true">✦</span>
+            <span className={(isXmas ? "text-[#E3C46B]" : "text-[#FFC107]") + " ml-2"} aria-hidden="true">✦</span>
           </p>
           <button
             type="button"
@@ -133,6 +146,7 @@ export default function Header() {
           >
             <CloseIcon className="w-4 h-4" />
           </button>
+          <CandyStripe />
         </div>
       )}
 
@@ -167,13 +181,16 @@ export default function Header() {
             to="/"
             className="flex items-center gap-2 py-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md"
           >
-            <img
+            <span className="relative shrink-0">
+              <img
               src="/logo.webp"
               alt=""
               width={128}
               height={128}
               className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 rounded-lg object-cover"
             />
+              <SantaHat className="-top-2.5 -left-2 w-6 h-5 sm:w-7 sm:h-6 -rotate-12" />
+            </span>
             {/* Wraps to two lines at phone width where horizontal room is scarce, but stays on
                 ONE line from sm up. The audit found it wrapping at every breakpoint including
                 1440px, which made the wordmark read as cramped on a header with 900px spare. */}
@@ -235,13 +252,16 @@ export default function Header() {
             to="/"
             className="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary rounded-md"
           >
-            <img
+            <span className="relative shrink-0">
+              <img
               src="/logo.webp"
               alt=""
               width={128}
               height={128}
               className="w-12 h-12 xl:w-14 xl:h-14 rounded-lg object-cover"
             />
+              <SantaHat className="-top-3.5 -left-2.5 w-9 h-7 -rotate-12" />
+            </span>
             <span
               className="font-bold tracking-tight text-brand-primary text-2xl xl:text-[28px] leading-none whitespace-nowrap"
               translate="no"

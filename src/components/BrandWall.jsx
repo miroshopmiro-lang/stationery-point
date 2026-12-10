@@ -1,5 +1,7 @@
 import React from 'react';
 import brandsFile from '../data/brands.json';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 // Brands stocked. Jags has no equivalent section, and per the Reddit research
 // Kerala shoppers check brand availability before deciding to travel to a shop
@@ -19,7 +21,7 @@ export default function BrandWall() {
             On our shelves
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-gray-900">
-            Brands <span className="hl-slant">we stock</span>
+            {isXmas ? <><XmasStar />Brands <span className="hl-slant">worth gifting</span></> : <>Brands <span className="hl-slant">we stock</span></>}
           </h2>
         </div>
 

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useNewIn } from '../data/catalog';
 import ProductCard from './ProductCard';
 import { ChevronLeftIcon, ChevronRightIcon } from './icons';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 /*
  * "NEW IN" RAIL, flyingtiger.com pattern, rebuilt 16 Sep 2026 on explicit direction to match
@@ -84,10 +86,10 @@ export default function NewInRail() {
               id="new-in-heading"
               className="font-bold tracking-tight text-ink text-[20px] leading-[1.2] lg:text-[28px]"
             >
-              New <span className="hl-slant">In</span>
+              {isXmas ? <><XmasStar />Stocking <span className="hl-slant">fillers</span></> : <>New <span className="hl-slant">In</span></>}
             </h2>
             <p className="mt-1 text-[13px] text-muted lg:text-[14px]">
-              Just landed at the shop
+              {isXmas ? 'New at the shop and easy to gift' : 'Just landed at the shop'}
             </p>
           </div>
         </div>

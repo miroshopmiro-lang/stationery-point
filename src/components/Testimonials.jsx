@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import reviewsFile from '../data/reviews.json';
 import { StarIcon } from './icons';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 const { aggregate, items: allReviews } = reviewsFile;
 
@@ -178,7 +180,7 @@ export default function Testimonials() {
             id="reviews-heading"
             className="font-bold tracking-tight text-ink text-[22px] leading-[1.18] lg:text-[32px]"
           >
-            What Kochi says <span className="hl-slant">about us</span>
+            <XmasStar />What Kochi says <span className="hl-slant">about us</span>
           </h2>
 
           {/* The aggregate, stated plainly and high. This is the number no reference has. */}

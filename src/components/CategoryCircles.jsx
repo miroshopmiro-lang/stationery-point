@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useActiveCategories } from '../data/catalog';
 import SmartImage from './SmartImage';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 
 /*
@@ -47,7 +49,7 @@ export default function CategoryCircles() {
             id="cat-circles-heading"
             className="font-bold tracking-tight text-ink text-[22px] leading-[1.18] lg:text-[32px]"
           >
-            Shop by <span className="hl-slant">category</span>
+            {isXmas ? <><XmasStar />Gifts for everyone, <span className="hl-slant">by category</span></> : <>Shop by <span className="hl-slant">category</span></>}
           </h2>
           <Link
             to="/catalog"

@@ -18,12 +18,14 @@ export default {
         sans: ['Poppins', 'Helvetica', 'Arial', 'sans-serif'],
       },
       colors: {
+        // Values live in src/index.css as RGB vars so the season theme (html[data-season]) can swap
+        // them site-wide. Defaults are the signboard colours below.
         // Sampled directly from the real signboard (asset-originals/gallery_1.jpg) —
         // deep indigo board, chartreuse wordmark/icon. Do not adjust without re-sampling.
-        'brand-primary': '#332E92',
-        'brand-dark': '#241F6B',
-        'brand-soft': '#EEF0FB',
-        'brand-accent': '#CDD661',
+        'brand-primary': 'rgb(var(--brand-primary-rgb) / <alpha-value>)',
+        'brand-dark': 'rgb(var(--brand-dark-rgb) / <alpha-value>)',
+        'brand-soft': 'rgb(var(--brand-soft-rgb) / <alpha-value>)',
+        'brand-accent': 'rgb(var(--brand-accent-rgb) / <alpha-value>)',
         // Derived indigo-biased neutrals. Replaces the pure greys the references use
         // (hobbycraft #F2F2F2, blick #EAEAEA) so section bands carry the brand hue.
         // Product/tile media bed. Measured off smiggle.co.uk and required by AUDIT-01
@@ -34,7 +36,7 @@ export default {
         'bed': '#F2F2F2',
         'ink': '#16142B',
         'muted': '#5B5878',
-        'hairline': '#DEDFF0',
+        'hairline': 'rgb(var(--hairline-rgb) / <alpha-value>)',
       },
       // Copied from hobbycraft.co.uk product tile: 0 0 8px rgba(0,0,0,.1)
       boxShadow: {

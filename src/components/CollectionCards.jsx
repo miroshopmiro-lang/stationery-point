@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import collectionsFile from '../data/collections.json';
 import SmartImage from './SmartImage';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 const collections = collectionsFile.collections;
 // Area and guide pages pick their own tiles by id, from the homepage set plus `extra`.
@@ -58,7 +59,7 @@ export default function CollectionCards({ ids, heading }) {
           >
             {heading || (
               <>
-                What people <span className="hl-slant">come in for</span>
+                <XmasStar />What people <span className="hl-slant">come in for</span>
               </>
             )}
           </h2>

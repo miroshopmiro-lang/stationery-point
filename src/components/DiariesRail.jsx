@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { products } from '../data/productData';
 import ProductCard from './ProductCard';
 import { ChevronLeftIcon, ChevronRightIcon } from './icons';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 /*
  * HOMEPAGE 2027 DIARIES RAIL, added 24 Oct 2026 for the corporate-diary season.
@@ -34,10 +36,12 @@ export default function DiariesRail() {
         <div className="px-5 lg:px-8 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="diaries-heading" className="font-bold tracking-tight text-ink text-[20px] leading-[1.2] lg:text-[28px]">
-              2027 diaries, <span className="hl-slant">from ₹114</span>
+              <XmasStar />2027 diaries, <span className="hl-slant">from ₹114</span>
             </h2>
             <p className="mt-1.5 text-[14px] lg:text-[15px] text-muted">
-              Buying for your company? Order 100 or more with your company name on the cover.
+              {isXmas
+                ? 'The new-year gift for your team. Order 100 or more with your company name on the cover.'
+                : 'Buying for your company? Order 100 or more with your company name on the cover.'}
             </p>
           </div>
           <Link

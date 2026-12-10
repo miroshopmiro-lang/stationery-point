@@ -20,6 +20,13 @@
   --ink: #16142B;
   --muted: #5B5878;
   --hairline: #DEDFF0;
+  /* RGB triplets behind the Tailwind brand-* tokens (tailwind.config.js), so the season
+     theme below can swap them site-wide. Keep in step with the hex values above. */
+  --brand-primary-rgb: 51 46 146;
+  --brand-dark-rgb: 36 31 107;
+  --brand-soft-rgb: 238 240 251;
+  --brand-accent-rgb: 205 214 97;
+  --hairline-rgb: 222 223 240;
   color-scheme: light;
 }
 
@@ -252,3 +259,62 @@ h1, h2, h3, h4 {
 
 /* Solid backing behind headings that sit on a doodle band, so shapes never touch the text. */
 .band-title { display: inline-block; background: var(--sun-soft); padding: .3rem 1.25rem .45rem; border-radius: 16px; }
+
+
+/* ==== Season theme: CHRISTMAS 2026 ==========================================================
+   On while <html data-season="christmas"> (index.html + SEASON in src/data/christmas.js).
+   To take it down after 6 Jan 2027: set SEASON = '' in christmas.js and remove the attribute
+   from index.html. Nothing below applies without the attribute.
+   Palette: forest green (Hobbycraft/Blick holiday ground), Christmas red, gold. Indigo returns
+   when the attribute goes. */
+html[data-season="christmas"] {
+  --brand-primary: #0F4D3A;
+  --brand-dark: #0B3B2D;
+  --brand-soft: #EEF4EE;
+  --brand-accent: #E3C46B;
+  --hairline: #DCE6DD;
+  --brand-primary-rgb: 15 77 58;
+  --brand-dark-rgb: 11 59 45;
+  --brand-soft-rgb: 238 244 238;
+  --brand-accent-rgb: 227 196 107;
+  --hairline-rgb: 220 230 221;
+  --sun: #E3C46B;          /* heading underline -> gold */
+  --sun-soft: #F7F0E1;     /* section bands -> warm cream */
+  --xmas-red: #B3202E;
+}
+/* Bands: cream with a light scatter of gold stars and green snowflakes. */
+html[data-season="christmas"] .band-doodle {
+  background-color: var(--sun-soft);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%230F4D3A' stroke-opacity='.16' stroke-width='1.6'%3E%3Cpath d='M30 18v20M20 28h20M23 21l14 14M37 21L23 35'/%3E%3Cpath d='M118 96v16M110 104h16M112 98l12 12M124 98l-12 12'/%3E%3C/g%3E%3C/g%3E%3Cg fill='%23C9A24A' fill-opacity='.35'%3E%3Cpath d='M100 22l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'/%3E%3Cpath d='M40 112l2 5 5 1-4 3 1 5-4-2-4 2 1-5-4-3 5-1z'/%3E%3Ccircle cx='72' cy='64' r='2'/%3E%3Ccircle cx='144' cy='146' r='2'/%3E%3Ccircle cx='10' cy='80' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+html[data-season="christmas"] .band-title { background: var(--sun-soft); }
+
+/* Candy-cane stripe (Smiggle's repeating motif): red and white diagonals. */
+.xmas-stripe {
+  height: 6px;
+  background: repeating-linear-gradient(-45deg, #B3202E 0 8px, #FFFFFF 8px 16px);
+}
+/* Twinkle-free, motion-free gold star used before section headings. */
+.xmas-star { display: inline-block; width: .7em; height: .7em; vertical-align: .08em; color: #C9A24A; }
+
+/* Christmas welcome popup (ChristmasWelcome.jsx). Remove after the season. */
+.xmas-fade-in { animation: xmasFade .3s ease-out both; }
+.xmas-sheet { animation: xmasRise .45s cubic-bezier(.3,.46,.45,.94) both; }
+@keyframes xmasFade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes xmasRise { from { opacity: 0; transform: translateY(40px) } to { opacity: 1; transform: none } }
+.xmas-snow span {
+  position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 9999px;
+  background: rgba(255,255,255,.85); box-shadow: 0 0 6px rgba(255,255,255,.6);
+  animation-name: xmasSnow; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.xmas-snow span:nth-child(3n) { width: 4px; height: 4px; background: rgba(227,196,107,.9); }
+@keyframes xmasSnow {
+  0% { transform: translate3d(0,-10px,0); opacity: 0 }
+  10% { opacity: 1 }
+  100% { transform: translate3d(14px,640px,0); opacity: 0 }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-sheet, .xmas-fade-in { animation: none; }
+  .xmas-snow { display: none; }
+}

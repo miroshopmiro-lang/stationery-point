@@ -11,6 +11,19 @@ import BrandWall from './BrandWall';
 import VisitShop from './VisitShop';
 import Testimonials from './Testimonials';
 import AdvantageCards from './AdvantageCards';
+import ChristmasTiles from './ChristmasTiles';
+import ChristmasRail from './ChristmasRail';
+import { products } from '../data/productData';
+
+// Christmas 2026 (remove after the season): per-group design counts for the tile tabs, and
+// the rail's pick, one of each kind before repeats so the first swipe shows the range.
+const xmas = products.filter((p) => p.category === 'christmas');
+const xmasCounts = xmas.reduce((m, p) => ({ ...m, [p.group]: (m[p.group] || 0) + 1 }), {});
+const xmasRail = (() => {
+  const seen = new Set(); const first = []; const rest = [];
+  for (const p of xmas) (seen.has(p.group) ? rest : (seen.add(p.group), first)).push(p);
+  return [...first, ...rest].slice(0, 12);
+})();
 
 // Offer strip stays empty until Sam gives a real offer with a real number.
 // OfferStrip renders nothing when this is null, an invented discount on a
@@ -34,6 +47,16 @@ export default function Home() {
           takes its place. School kits, Popular in store, the offer strip and the below-MRP
           rail stay off; the components are kept, re-add them here to restore. */}
       <HeroCarousel onOpenListModal={() => setListModalOpen(true)} />
+      {/* Christmas 2026, hobbycraft's order: "Made for Christmas" tiles straight under the
+          hero, then the range. Remove both after the season (6 Jan 2027). */}
+      <ChristmasTiles counts={xmasCounts} />
+      <ChristmasRail
+        id="xmas-range"
+        title="New in for Christmas"
+        sub="Decorations, figurines, wreaths and gift wrap, in the shop now."
+        items={xmasRail}
+        cta={{ label: 'See all Christmas', to: '/christmas' }}
+      />
       {/* 2027 diaries, added 24 Oct 2026 for the corporate-diary season (offices pick a diary
           partner in Oct-Nov). Sits straight under the hero so the company-order page is one
           tap from the homepage. Remove after the season. */}

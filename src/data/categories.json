@@ -1,6 +1,11 @@
 {
   "items": [
     {
+      "id": "christmas",
+      "title": "Christmas",
+      "image": "/christmas-2026/xmas-68.webp"
+    },
+    {
       "id": "stationery",
       "title": "Stationery",
       "image": "/ai-product-shots/stationery-hero.webp"

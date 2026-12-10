@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import CtaLink from './CtaLink';
 import SmartImage from './SmartImage';
+import { isXmas } from '../data/christmas';
 
 /*
  * PROMO TILES, copied from flyingtiger.com's two-up promo block, verified from a rendered
@@ -39,8 +40,8 @@ const tiles = [
   },
   {
     id: 'return-gifts',
-    eyebrow: 'Parties & events',
-    title: 'Return gifts, sorted in one trip.',
+    eyebrow: isXmas ? 'Christmas parties' : 'Parties & events',
+    title: isXmas ? 'Christmas party return gifts, sorted in one trip.' : 'Return gifts, sorted in one trip.',
     body: 'Pick a budget per head and a quantity. We pack them ready to hand out.',
     // Was /catalog?category=return-gifts. Sam's item list files nothing under Return Gifts,
     // so that link landed on an empty grid, a dead end. Return gifts ARE a real part of the

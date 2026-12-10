@@ -1,6 +1,6 @@
 # Stationery Point
 
-> Retail and wholesale stationery shop at Janatha Junction, Vyttila, Kochi. School supplies, office supplies, art materials, and custom corporate diaries below MRP.
+> Retail and wholesale stationery shop at Janatha Junction, Vyttila, Kochi. School supplies, office supplies and art materials below MRP, and 2027 diaries with your company name.
 
 ## Products & Services
 - [Wholesale Stationery](https://stationerypoint.in/wholesale-stationery-kochi): Bulk stationery with volume pricing and GST invoices for schools and offices
@@ -12,7 +12,8 @@
 - [Catalogue](https://stationerypoint.in/catalog): Browse full stationery and art catalogue
 
 ## Location & Areas Served
-- [Kakkanad & Infopark](https://stationerypoint.in/stationery-kakkanad-infopark): Office stationery supply for Infopark companies
+- [Areas we serve](https://stationerypoint.in/areas-we-serve): Every area page, grouped by the road or metro line that leads to Janatha Junction, Vyttila
+- [Kakkanad & Infopark](https://stationerypoint.in/stationery-kakkanad-infopark): Office stationery for Kakkanad and Infopark: copier paper, pens and 2027 diaries, GST invoice, delivery for corporate orders (T&C apply)
 - [Panampilly Nagar](https://stationerypoint.in/stationery-shop-panampilly-nagar): School stationery and art supplies near Panampilly Nagar
 - [Vyttila NH Bypass](https://stationerypoint.in/stationery-shop-vyttila-nh-bypass): Stationery shop near NH 66 bypass with free parking
 - [Thykoodam](https://stationerypoint.in/stationery-shop-thykoodam): Everyday stationery, school lists and pickup at our Vyttila shop, below MRP
@@ -26,5 +27,13 @@
 - [Chambakkara](https://stationerypoint.in/stationery-shop-chambakkara): Pens, notebooks and return gifts, packed for quick pickup
 - [Kadavanthra](https://stationerypoint.in/stationery-shop-kadavanthra): Office supplies for small firms and school lists, GST invoice for offices
 - [Poonithura](https://stationerypoint.in/stationery-shop-poonithura): Exam stationery, school lists and craft projects, packed for pickup
+- [Thevara](https://stationerypoint.in/stationery-shop-thevara): Notebooks, sketch and craft material and exam pens for college students, packed for pickup
+- [Ravipuram](https://stationerypoint.in/stationery-ravipuram): Office restock on MG Road: copier paper, pens, files and tapes, GST invoice
+- [Jawahar Nagar](https://stationerypoint.in/stationery-shop-jawahar-nagar): School lists sent as a photo, priced line by line and packed for pickup
+- [Gandhi Nagar](https://stationerypoint.in/stationery-shop-gandhi-nagar): Printer paper, pens, files and whiteboards for small offices, 2027 diaries
+- [Giri Nagar](https://stationerypoint.in/stationery-shop-giri-nagar): Art and craft for kids and party return gifts packed by budget per head
+- [Ponnurunni](https://stationerypoint.in/stationery-shop-ponnurunni): Everyday notebooks, pens and tapes for home, packed for pickup
+- [Thammanam](https://stationerypoint.in/stationery-shop-thammanam): Tapes, pens, copier paper and notebooks for small shops and businesses
+- [Janatha Road](https://stationerypoint.in/stationery-shop-janatha-road): The stationery shop on Janatha Road, Vyttila: school, office and art supplies
 - [About Stationery Point](https://stationerypoint.in/about): Store location at Ground Floor, Katti Tower, Janatha Junction, Vyttila
 - [Contact](https://stationerypoint.in/contact): Phone, WhatsApp (+91 88488 38132), and store hours

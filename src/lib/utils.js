@@ -62,6 +62,9 @@ export const WA_ENQUIRIES = {
     'Hi Stationery Point, I would like to plan return gifts.\n\nOccasion:\nNumber of gifts:\nBudget per gift (Rs):\nNeeded by:\nPickup, or delivery (corporate orders only):',
   'school-kits':
     'Hi Stationery Point, I would like a school kit.\n\nSchool and class:\nNumber of kits:\nNeeded by:\n\nI can send the book list as a photo.',
+  // Christmas 2026 (remove after the season).
+  christmas:
+    'Hi Stationery Point, I saw your Christmas range on the website.\n\nWhat I need:\nQuantity:\nWhen I will come to the shop:',
 };
 
 export function waEnquiry(key) {

@@ -2,13 +2,16 @@ import React from 'react';
 import { STORE } from '../lib/utils';
 import { PhoneIcon, WhatsAppIcon } from './icons';
 import { waLink } from '../lib/utils';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 // The real shop. Jags is a distributor with no storefront, so this section is
 // structurally unavailable to them, it's one of the clearest places we win.
 // Uses the genuine photograph of the shop, not generated art.
 export default function VisitShop() {
   return (
-    <section className="py-12 sm:py-16 bg-brand-dark text-white">
+    <section className="relative py-12 sm:py-16 bg-brand-dark text-white">
+      <PineSprig className="absolute right-3 top-3 w-20 h-12 sm:w-28 sm:h-16 opacity-90" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="rounded overflow-hidden shadow-2xl border border-white/10">
           <img
@@ -24,7 +27,7 @@ export default function VisitShop() {
 
         <div>
           <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-accent block mb-1.5">
-            Visit us
+            {isXmas ? 'Visit us this Christmas' : 'Visit us'}
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4">
             Ground floor, Katti Tower

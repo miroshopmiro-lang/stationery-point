@@ -3,13 +3,24 @@ import { Link } from 'react-router-dom';
 import { STORE, waLink } from '../lib/utils';
 import { useActiveCategories } from '../data/catalog';
 import { landingPages } from '../data/landingPages';
-import { areaPages } from '../data/areaPages';
 import { PhoneIcon, WhatsAppIcon, InstagramIcon } from './icons';
+import { isXmas } from '../data/christmas';
+import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 export default function Footer() {
   const activeCategories = useActiveCategories();
   return (
     <footer className="bg-brand-primary text-white mt-10">
+      <CandyStripe />
+      {isXmas && (
+        <div className="border-b border-white/10">
+          <p className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex items-center justify-center gap-3 text-center font-bold tracking-tight text-[17px] sm:text-[20px]">
+            <XmasStar className="xmas-star w-5 h-5" />
+            Merry Christmas from Stationery Point, Vyttila
+            <XmasStar className="xmas-star w-5 h-5" />
+          </p>
+        </div>
+      )}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid md:grid-cols-3 gap-10">
           <div>
@@ -49,9 +60,7 @@ export default function Footer() {
           {landingPages.map((l) => (
             <Link key={l.slug} to={`/${l.slug}`} className="hover:text-brand-accent transition-colors">{l.navLabel}</Link>
           ))}
-          {areaPages.map((a) => (
-            <Link key={a.slug} to={`/${a.slug}`} className="hover:text-brand-accent transition-colors">{a.navLabel}</Link>
-          ))}
+          <Link to="/areas-we-serve" className="hover:text-brand-accent transition-colors font-semibold">Areas we serve</Link>
         </nav>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
           <Link to="/privacy" className="hover:text-brand-accent transition-colors underline underline-offset-4">Privacy Policy</Link>

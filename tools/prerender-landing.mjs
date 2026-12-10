@@ -121,6 +121,8 @@ console.log(`prerender-landing: wrote ${written} landing pages to dist/`);
 const collFile = JSON.parse(readFileSync(join(root, 'src', 'data', 'collections.json'), 'utf8'));
 const collById = new Map([...collFile.collections, ...(collFile.extra || [])].map((c) => [c.id, c]));
 const { areaPages, directionsUrl } = await import(pathToFileURL(join(root, 'src', 'data', 'areaPages.js')).href);
+const { areaLocal } = await import(pathToFileURL(join(root, 'src', 'data', 'areaLocal.js')).href);
+const { areaGroups } = await import(pathToFileURL(join(root, 'src', 'data', 'areaGroups.js')).href);
 for (const page of areaPages) {
   const url = `${SITE_URL}/${page.slug}`;
   let html = shell;
@@ -130,9 +132,10 @@ for (const page of areaPages) {
   };
   const body = `
 <main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
-  <p><a href="/">Home</a> / ${esc(page.navLabel)}</p>
+  <p><a href="/">Home</a> / <a href="/areas-we-serve">Areas we serve</a> / ${esc(page.navLabel)}</p>
   <h1>${esc(page.h1)}</h1>
   <p>${esc(page.lead)}</p>
+  ${areaLocal[page.slug] ? `<section><h2>${esc(page.localHeading || `Coming from ${page.area}`)}</h2><p>${esc(areaLocal[page.slug].intro)}</p><ul>${areaLocal[page.slug].facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><h3>${esc(page.routeHeading || `Getting here from ${page.area}`)}</h3><p>${esc(areaLocal[page.slug].route)}</p></section>` : ''}
   <section><h2>${esc(page.tilesHeading)}</h2><ul>${page.collections.map((id) => collById.get(id)).filter(Boolean).map((c) => `<li><a href="${esc(c.to)}">${esc(c.title)}</a></li>`).join('')}</ul></section>
   <section><h2>Questions from ${esc(page.area)}</h2>${page.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>
   <section><h2>Visit the shop</h2>
@@ -148,7 +151,8 @@ for (const page of areaPages) {
         isPartOf: { '@type': 'WebSite', url: `${SITE_URL}/`, name: NAP.name }, about: { '@id': `${SITE_URL}/#store` } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: page.navLabel, item: url } ] },
+        { '@type': 'ListItem', position: 2, name: 'Areas we serve', item: `${SITE_URL}/areas-we-serve` },
+        { '@type': 'ListItem', position: 3, name: page.navLabel, item: url } ] },
       { '@type': 'FAQPage', mainEntity: page.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
     ],
   }, null, 2);
@@ -168,7 +172,12 @@ console.log(`prerender-landing: wrote ${areaPages.length} area pages to dist/`);
 
 // The app's other routes get their own shell too. Without one, /catalog, /about and /contact
 // serve index.html with the homepage canonical, and Google folds them into the homepage.
+// Christmas 2026 page (remove after the season).
+const { christmasPage, christmasGroups } = await import(pathToFileURL(join(root, 'src', 'data', 'christmas.js')).href);
+
 const routes = [
+  { path: 'christmas', title: christmasPage.title, description: christmasPage.description },
+  { path: 'areas-we-serve', title: 'Areas We Serve in Kochi | Stationery Point, Vyttila', description: 'Stationery Point at Janatha Junction, Vyttila: how to reach the shop from 22 parts of Kochi, by S.A. Road, the NH 66 bypass or the metro.' },
   {
     path: 'catalog',
     title: 'Stationery Catalogue | Stationery Point, Vyttila, Kochi',
@@ -187,7 +196,31 @@ const routes = [
   { path: 'privacy', title: 'Privacy Policy | Stationery Point', description: 'How Stationery Point handles the details you send through this website.' },
   { path: 'terms', title: 'Terms of Use | Stationery Point, Vyttila', description: 'Terms of use for the Stationery Point website: enquiries, prices and stock, and delivery.' },
 ];
+const xmasBody = () => {
+  const xp = products.filter((p) => p.category === 'christmas');
+  const groups = christmasGroups
+    .map((g) => ({ g, items: xp.filter((p) => p.group === g.id) }))
+    .filter((x) => x.items.length);
+  return `
+<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+  <h1>${esc(christmasPage.h1)}</h1>
+  <p>${esc(christmasPage.lead)}</p>
+  ${groups.map(({ g, items }) => `<section><h2>${esc(g.title)}</h2><ul>${items.map((p) => `<li>${esc(p.name)}</li>`).join('')}</ul></section>`).join('\n  ')}
+  <section><h2>Visit the shop</h2><p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p><p>${esc(NAP.hours)}</p></section>
+  <p><a href="/">Home</a> · <a href="/catalog">Catalogue</a> · <a href="/contact">Contact</a></p>
+</main>`;
+};
+const areaBySlugP = Object.fromEntries(areaPages.map((p) => [p.slug, p]));
 const routeBodies = {
+  christmas: xmasBody(),
+  'areas-we-serve': `
+<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+  <p><a href="/">Home</a> / Areas we serve</p>
+  <h1>Areas we serve around Kochi</h1>
+  <p>One shop at Janatha Junction, Vyttila, between Elamkulam and Vyttila metro stations. Pick your area to see how to reach us from there.</p>
+  ${areaGroups.map((g) => `<section><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p><ul>${g.slugs.map((sl) => areaBySlugP[sl]).filter(Boolean).map((p) => `<li><a href="/${p.slug}">${esc(p.navLabel)}</a>: ${esc(areaLocal[p.slug]?.intro || '')}</li>`).join('')}</ul></section>`).join('\n  ')}
+  <section><h2>Visit the shop</h2><p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p><p>${esc(NAP.hours)}</p></section>
+</main>`,
   catalog: `
 <main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Stationery Catalogue</h1>
@@ -258,13 +291,13 @@ console.log(`prerender-landing: wrote ${routes.length} route shells to dist/`);
 // which React replaces on mount. Head tags stay as they are in index.html.
 {
   const cats = categories;
-  const links = [...landingPages, ...areaPages].map((p) => `<a href="/${p.slug}">${esc(p.navLabel)}</a>`).join(' · ');
+  const links = [...landingPages.map((p) => `<a href="/${p.slug}">${esc(p.navLabel)}</a>`), '<a href="/areas-we-serve">Areas we serve</a>'].join(' · ');
   const body = `
 <main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Stationery Point, stationery and art supplies shop in Vyttila, Kochi</h1>
   <p>Below MRP every day. Notebooks to backpacks, sorted in one trip. Every item priced below MRP, every time.</p>
-  <section><h2>The art supplies Kochi's students ask for, below MRP.</h2><p>Brustro, Camlin, Faber-Castell and more, always in stock.</p></section>
-  <section><h2>Bulk orders. GST invoice. No minimum.</h2><p>Volume pricing below MRP, GST invoices, delivered across Kochi.</p></section>
+  <section><h2>The art supplies Kochi's students ask for, below MRP.</h2><p>Camlin, Faber-Castell and more, always in stock.</p></section>
+  <section><h2>Bulk orders. GST invoice. No minimum.</h2><p>Volume pricing below MRP, GST invoices, and delivery for corporate orders.</p></section>
   <section><h2>2027 diaries</h2><p>Buying for your company? Order 100 or more with your company name on the cover.</p></section>
   <section><h2>Shop by category</h2><ul>${cats.map((c) => `<li><a href="/catalog?category=${esc(c.id)}">${esc(c.title)}</a></li>`).join('')}</ul><p><a href="/catalog">Full catalogue</a></p></section>
   <section><h2>Send your whole list at once</h2><p>Paste your supply list and we'll come back with prices and availability on WhatsApp. Volume pricing and GST invoices for bulk orders.</p></section>

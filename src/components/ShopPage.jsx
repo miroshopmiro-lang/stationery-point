@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { STORE } from '../lib/utils';
 import { areaBySlug, directionsUrl } from '../data/areaPages';
+import { areaLocal } from '../data/areaLocal';
 import { landingBySlug, selectProducts, SITE_URL } from '../data/landingPages';
 import { products } from '../data/productData';
 import CollectionCards from './CollectionCards';
@@ -12,6 +13,7 @@ import SendListSection from './SendListSection';
 import Testimonials from './Testimonials';
 import VisitShop from './VisitShop';
 import { WhatsAppIcon } from './icons';
+import ChristmasWelcome from './ChristmasWelcome';
 
 // One layout for every page people land on from Google (4 Nov 2026): the area pages
 // (src/data/areaPages.js) and the guide pages (src/data/landingPages.js). Built from the
@@ -40,6 +42,7 @@ export default function ShopPage({ page }) {
 
   const waHref = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(page.waMessage)}`;
   const isArea = Boolean(page.area);
+  const local = isArea ? areaLocal[page.slug] : null;
   const linkFor = (s) => areaBySlug[s] || landingBySlug[s];
   const nearby = [...(page.related || []), ...(page.landingLinks || [])]
     .map(linkFor)
@@ -49,6 +52,8 @@ export default function ShopPage({ page }) {
 
   return (
     <div>
+      {/* Christmas 2026: invites Google visitors to the Christmas homepage. Remove after 6 Jan. */}
+      <ChristmasWelcome area={isArea ? page.area : null} />
       {/* Hero: the real shop, not generated art. */}
       <section className="bg-brand-dark text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
@@ -56,6 +61,12 @@ export default function ShopPage({ page }) {
             <nav aria-label="Breadcrumb" className="text-xs text-white/50 mb-4">
               <Link to="/" className="hover:text-white">Home</Link>
               <span className="mx-2">/</span>
+              {isArea && (
+                <>
+                  <Link to="/areas-we-serve" className="hover:text-white">Areas we serve</Link>
+                  <span className="mx-2">/</span>
+                </>
+              )}
               <span>{page.navLabel}</span>
             </nav>
             <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-accent block mb-2">
@@ -105,6 +116,40 @@ export default function ShopPage({ page }) {
           </div>
         </div>
       </section>
+
+      {local && (
+        <section className="py-10 sm:py-14 bg-white" aria-labelledby="area-local">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
+            <div className="min-w-0">
+              <h2 id="area-local" className="font-bold tracking-tight text-ink text-[20px] leading-[1.2] lg:text-[28px]">
+                {page.localHeading || `Coming from ${page.area}`}
+              </h2>
+              <p className="mt-3 text-[15px] sm:text-base text-gray-700 leading-relaxed">{local.intro}</p>
+              <ul className="mt-4 space-y-3">
+                {local.facts.map((f) => (
+                  <li key={f} className="flex gap-3 text-[15px] text-gray-700 leading-relaxed">
+                    <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0" />
+                    <span>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-lg bg-brand-soft p-5 sm:p-6 self-start min-w-0">
+              <h3 className="font-bold text-ink text-lg">{page.routeHeading || `Getting here from ${page.area}`}</h3>
+              <p className="mt-2 text-[15px] text-gray-700 leading-relaxed">{local.route}</p>
+              <p className="mt-3 text-sm text-gray-600">{STORE.landmark}</p>
+              <a
+                href={directionsUrl(page.directionsFrom)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center h-10 px-4 rounded-full bg-brand-primary text-white font-semibold text-sm hover:bg-brand-dark"
+              >
+                Open directions in Google Maps
+              </a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <CollectionCards ids={page.collections} heading={page.tilesHeading || 'What people come in for'} />
 

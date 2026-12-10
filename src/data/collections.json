@@ -2,40 +2,43 @@
   "_note": "Collections are merchandising groupings, not catalogue data. Every entry below was validated on 2026-09-04 against Sam's real 78-product list and resolves to at least three products, a collection that lands on an empty grid is a dead end, which this site does not do. Regenerate/re-validate whenever the item list changes. Images are real product photos from public/shop-catalogue-images, standing in for the collection.",
   "hero": [
     {
-      "id": "school",
-      "eyebrow": "Back to school",
-      "title": "The whole list, below MRP.",
-      "subtitle": "Notebooks to backpacks, sorted in one trip. Every item priced below MRP, every time.",
+      "id": "xmas-merry",
+      "eyebrow": "Christmas 2026",
+      "title": "Merry Christmas",
+      "subtitle": "Decorations, gifts & wrap, in store at Vyttila.",
       "cta": {
-        "label": "Shop school supplies",
-        "to": "/catalog?category=stationery"
+        "label": "Shop Christmas",
+        "to": "/christmas"
       },
-      "image": "/hero/hero-school-v2.webp",
-      "imageMobile": "/hero/hero-school-mobile-v2.webp"
+      "image": "/hero/hero-xmas-merry.webp",
+      "imageMobile": "/hero/hero-xmas-merry-mobile.webp",
+      "_season": "Christmas 2026: remove after 6 Jan 2027 (art: research/hero-references/PROMPTS-CHRISTMAS-2026.md)"
     },
     {
-      "id": "art",
-      "eyebrow": "Fine art & craft",
-      "title": "The art supplies Kochi's students ask for, below MRP.",
-      "subtitle": "Brustro, Camlin, Faber-Castell and more, always in stock.",
+      "id": "xmas-wrap",
+      "eyebrow": "Christmas 2026",
+      "title": "Wrap it up",
+      "subtitle": "Gift bags, ribbons & boxes, everything to wrap your gifts in one shop.",
       "cta": {
-        "label": "Shop art supplies",
-        "to": "/catalog?category=art-supplies"
+        "label": "Shop gift wrap",
+        "to": "/christmas?group=wrap"
       },
-      "image": "/hero/hero-art-v2.webp",
-      "imageMobile": "/hero/hero-art-mobile-v2.webp"
+      "image": "/hero/hero-xmas-wrap.webp",
+      "imageMobile": "/hero/hero-xmas-wrap-mobile.webp",
+      "_season": "Christmas 2026: remove after 6 Jan 2027"
     },
     {
-      "id": "office",
-      "eyebrow": "Office & institutional",
-      "title": "Bulk orders. GST invoice. No minimum.",
-      "subtitle": "Volume pricing below MRP, GST invoices, delivered across Kochi.",
+      "id": "xmas-decor",
+      "eyebrow": "Christmas 2026",
+      "title": "Christmas Decor",
+      "subtitle": "Figurines, ornaments and tree decorations, in store at Vyttila.",
       "cta": {
-        "label": "Get bulk quote",
-        "to": "wa:bulk"
+        "label": "Shop decorations",
+        "to": "/christmas?group=decorations"
       },
-      "image": "/hero/hero-office-v2.webp",
-      "imageMobile": "/hero/hero-office-mobile-v2.webp"
+      "image": "/hero/hero-xmas-decor.webp",
+      "imageMobile": "/hero/hero-xmas-decor-mobile.webp",
+      "_season": "Christmas 2026: remove after 6 Jan 2027"
     }
   ],
   "collections": [
@@ -119,6 +122,44 @@
       "title": "Return Gifts",
       "to": "/return-gifts-kochi",
       "image": "/ai-product-shots/74-popular-jar-candle-perfumed.webp"
+    }
+  ],
+  "heroParked_untilJan2027": [
+    {
+      "id": "school",
+      "eyebrow": "Back to school",
+      "title": "The whole list, below MRP.",
+      "subtitle": "Notebooks to backpacks, sorted in one trip. Every item priced below MRP, every time.",
+      "cta": {
+        "label": "Shop school supplies",
+        "to": "/catalog?category=stationery"
+      },
+      "image": "/hero/hero-school-v2.webp",
+      "imageMobile": "/hero/hero-school-mobile-v2.webp"
+    },
+    {
+      "id": "art",
+      "eyebrow": "Fine art & craft",
+      "title": "The art supplies Kochi's students ask for, below MRP.",
+      "subtitle": "Camlin, Faber-Castell and more, always in stock.",
+      "cta": {
+        "label": "Shop art supplies",
+        "to": "/catalog?category=art-supplies"
+      },
+      "image": "/hero/hero-art-v2.webp",
+      "imageMobile": "/hero/hero-art-mobile-v2.webp"
+    },
+    {
+      "id": "office",
+      "eyebrow": "Office & institutional",
+      "title": "Bulk orders. GST invoice. No minimum.",
+      "subtitle": "Volume pricing below MRP, GST invoices, and delivery for corporate orders.",
+      "cta": {
+        "label": "Get bulk quote",
+        "to": "wa:bulk"
+      },
+      "image": "/hero/hero-office-v2.webp",
+      "imageMobile": "/hero/hero-office-mobile-v2.webp"
     }
   ]
 }
