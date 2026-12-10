@@ -45,7 +45,7 @@ function bodyHtml(page) {
   const picks = selectProducts(products, page.products);
   const others = page.related.map((s) => landingPages.find((p) => p.slug === s)).filter(Boolean);
   return `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <p><a href="/">Home</a> / ${esc(page.navLabel)}</p>
   <h1>${esc(page.h1)}</h1>
   <p>${esc(page.lead)}</p>
@@ -131,7 +131,7 @@ for (const page of areaPages) {
     html = html.replace(re, () => to);
   };
   const body = `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <p><a href="/">Home</a> / <a href="/areas-we-serve">Areas we serve</a> / ${esc(page.navLabel)}</p>
   <h1>${esc(page.h1)}</h1>
   <p>${esc(page.lead)}</p>
@@ -175,6 +175,29 @@ console.log(`prerender-landing: wrote ${areaPages.length} area pages to dist/`);
 // Christmas 2026 page (remove after the season).
 const { christmasPage, christmasGroups } = await import(pathToFileURL(join(root, 'src', 'data', 'christmas.js')).href);
 
+const christmasImages = new Set(christmasGroups.map((group) => group.tile));
+for (const { image } of products) {
+  if (!image?.startsWith('/christmas-2026/')) continue;
+  christmasImages.add(image);
+  christmasImages.add(image.replace(/\.webp$/, '-480.webp'));
+  christmasImages.add(image.replace(/\.webp$/, '-800.webp'));
+}
+const christmasCategoryImage = categories.find((category) => category.id === 'christmas')?.image;
+if (christmasCategoryImage) {
+  christmasImages.add(christmasCategoryImage);
+  christmasImages.add(christmasCategoryImage.replace(/\.webp$/, '-600.webp'));
+}
+for (const { image, imageMobile, _season } of collFile.hero) {
+  if (_season && image?.startsWith('/hero/hero-xmas-')) {
+    christmasImages.add(image);
+    if (imageMobile) christmasImages.add(imageMobile);
+  }
+}
+const missingChristmasImages = [...christmasImages].filter((image) => !existsSync(join(dist, image)));
+if (missingChristmasImages.length) {
+  throw new Error(`Missing Christmas images in dist:\n${missingChristmasImages.join('\n')}`);
+}
+
 const routes = [
   { path: 'christmas', title: christmasPage.title, description: christmasPage.description },
   { path: 'areas-we-serve', title: 'Areas We Serve in Kochi | Stationery Point, Vyttila', description: 'Stationery Point at Janatha Junction, Vyttila: how to reach the shop from 22 parts of Kochi, by S.A. Road, the NH 66 bypass or the metro.' },
@@ -202,7 +225,7 @@ const xmasBody = () => {
     .map((g) => ({ g, items: xp.filter((p) => p.group === g.id) }))
     .filter((x) => x.items.length);
   return `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>${esc(christmasPage.h1)}</h1>
   <p>${esc(christmasPage.lead)}</p>
   ${groups.map(({ g, items }) => `<section><h2>${esc(g.title)}</h2><ul>${items.map((p) => `<li>${esc(p.name)}</li>`).join('')}</ul></section>`).join('\n  ')}
@@ -214,7 +237,7 @@ const areaBySlugP = Object.fromEntries(areaPages.map((p) => [p.slug, p]));
 const routeBodies = {
   christmas: xmasBody(),
   'areas-we-serve': `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <p><a href="/">Home</a> / Areas we serve</p>
   <h1>Areas we serve around Kochi</h1>
   <p>One shop at Janatha Junction, Vyttila, between Elamkulam and Vyttila metro stations. Pick your area to see how to reach us from there.</p>
@@ -222,14 +245,14 @@ const routeBodies = {
   <section><h2>Visit the shop</h2><p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p><p>${esc(NAP.hours)}</p></section>
 </main>`,
   catalog: `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Stationery Catalogue</h1>
   <p>Browse notebooks, pens, art and craft supplies, office and school stationery at Stationery Point, Vyttila, Kochi. Priced below MRP.</p>
   <section><h2>Categories</h2><ul>${categories.map((c) => `<li><a href="/catalog?category=${esc(c.id)}">${esc(c.title)}</a></li>`).join('')}</ul></section>
   <p><a href="/">Home</a> · <a href="/about">About</a> · <a href="/contact">Contact</a></p>
 </main>`,
   about: `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>About Stationery Point</h1>
   <p>Stationery Point is a stationery, art and craft shop at Katti Tower, Janatha Junction, Vyttila, Kochi, selling below MRP to shoppers, schools and offices.</p>
   <section><h2>Visit the shop</h2>
@@ -240,7 +263,7 @@ const routeBodies = {
   <p><a href="/">Home</a> · <a href="/catalog">Catalogue</a> · <a href="/contact">Contact</a></p>
 </main>`,
   contact: `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Contact and Directions</h1>
   <p>Visit Stationery Point at Ground Floor, Katti Tower, Jr Janatha Rd, Vyttila, Kochi, or message us on WhatsApp for prices and bulk orders.</p>
   <section><h2>Visit the shop</h2>
@@ -251,13 +274,13 @@ const routeBodies = {
   <p><a href="/">Home</a> · <a href="/catalog">Catalogue</a> · <a href="/about">About</a></p>
 </main>`,
   privacy: `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Privacy Policy</h1>
   <p>How Stationery Point handles the details you send through this website.</p>
   <p><a href="/">Home</a></p>
 </main>`,
   terms: `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Terms of Use</h1>
   <p>Terms of use for the Stationery Point website: enquiries, prices and stock, and delivery.</p>
   <p><a href="/">Home</a></p>
@@ -293,7 +316,7 @@ console.log(`prerender-landing: wrote ${routes.length} route shells to dist/`);
   const cats = categories;
   const links = [...landingPages.map((p) => `<a href="/${p.slug}">${esc(p.navLabel)}</a>`), '<a href="/areas-we-serve">Areas we serve</a>'].join(' · ');
   const body = `
-<main id="main-content" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
+<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <h1>Stationery Point, stationery and art supplies shop in Vyttila, Kochi</h1>
   <p>Below MRP every day. Notebooks to backpacks, sorted in one trip. Every item priced below MRP, every time.</p>
   <section><h2>The art supplies Kochi's students ask for, below MRP.</h2><p>Camlin, Faber-Castell and more, always in stock.</p></section>

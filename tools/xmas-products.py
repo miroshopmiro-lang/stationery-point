@@ -1,10 +1,9 @@
 """Christmas 2026: products-draft.json -> src/data/products/2NN-xmas-*.json + public images.
 
-Only photos whose final shot exists in asset-inbox/christmas-2026/final/ are written, so a
-product never goes live without a checked photo. Prices only where Claude verified Sam's shelf
-label (mrp/price fields in the draft). Run from the repo root:  python tools/xmas-products.py
+Only photos whose final shot exists in asset-inbox/christmas-2026/final/ are written.
+Install FFmpeg with libwebp, then run from the repo root: python tools/xmas-products.py
 """
-import json, os, re, shutil
+import json, os, re, subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INBOX = os.path.join(ROOT, 'asset-inbox', 'christmas-2026')
@@ -23,18 +22,29 @@ def slug(s):
 
 draft = json.load(open(os.path.join(INBOX, 'products-draft.json'), encoding='utf8'))
 os.makedirs(PUB, exist_ok=True)
-for f in os.listdir(OUT):
-    if re.match(r'2\d\d-xmas-', f):
-        os.remove(os.path.join(OUT, f))
-
-n = 0
+records = {}
 for d in draft:
     num = int(d['photo'].split('-')[1])
     base = d['photo']
     if not os.path.exists(os.path.join(FINAL, base + '.webp')):
         continue
-    for suf in ('', '-800', '-480'):
-        shutil.copy2(os.path.join(FINAL, base + suf + '.webp'), os.path.join(PUB, base + suf + '.webp'))
+    source = os.path.join(FINAL, base + '.webp')
+    sizes = [(1200, '', 81), (800, '-800', 80), (480, '-480', 80)]
+    if base == 'xmas-68':  # The square Christmas category tile also uses a 600w candidate.
+        sizes.append((600, '-600', 80))
+    for width, suffix, quality in sizes:
+        output = os.path.join(PUB, base + suffix + '.webp')
+        pending = output + '.tmp.webp'
+        try:
+            subprocess.run([
+                'ffmpeg', '-nostdin', '-v', 'error', '-y', '-i', source, '-frames:v', '1',
+                '-vf', f'scale={width}:-2:flags=lanczos', '-c:v', 'libwebp',
+                '-quality', str(quality), '-compression_level', '6', pending,
+            ], check=True)
+            os.replace(pending, output)
+        finally:
+            if os.path.exists(pending):
+                os.remove(pending)
     p = {
         'id': 200 + num,
         'name': d['name'],
@@ -50,7 +60,15 @@ for d in draft:
     # No prices on the site (Abhinand, 10 Dec 2026): the site says "below MRP" and the card
     # shows "Get your below MRP price on WhatsApp". Prices read off shelf labels in photos
     # stay in the draft for reference only; a misread price on a live site is a promise.
-    json.dump(p, open(os.path.join(OUT, f'{200 + num}-xmas-{slug(d["name"])}.json'), 'w', encoding='utf8'),
-              indent=2, ensure_ascii=False)
-    n += 1
-print(f'{n} Christmas products written')
+    records[f'{200 + num}-xmas-{slug(d["name"])}.json'] = p
+
+if not records:
+    raise SystemExit(f'No finished Christmas images found in {FINAL}')
+
+for name, product in records.items():
+    with open(os.path.join(OUT, name), 'w', encoding='utf8') as file:
+        json.dump(product, file, indent=2, ensure_ascii=False)
+for name in os.listdir(OUT):
+    if re.fullmatch(r'2\d\d-xmas-.*\.json', name) and name not in records:
+        os.remove(os.path.join(OUT, name))
+print(f'{len(records)} Christmas products written')

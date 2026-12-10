@@ -11,6 +11,37 @@
     <link rel="apple-touch-icon" href="/favicon-128.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#332E92" />
+    <style>
+      .static-page h1 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
+      .static-page h2 { font-size: 1.25rem; font-weight: 600; }
+      .static-page p, .static-page section, .static-page ul { margin-block: 1rem; }
+      .static-page ul { list-style: disc; padding-inline-start: 1.5rem; }
+      .static-page a { text-decoration: underline; }
+
+      @media (scripting: enabled) {
+        /* React replaces the fallback on mount. Keep it readable if the bundle is slow or fails. */
+        #root > .static-page {
+          visibility: hidden;
+          max-height: 0;
+          overflow: hidden;
+          animation: show-static-page 0s 2s forwards;
+        }
+        #root:has(> .static-page)::before {
+          content: "";
+          display: block;
+          height: 4rem;
+          background: #fff url("/logo.webp") no-repeat center / 2.5rem;
+          border-bottom: 1px solid #e0ded9;
+          animation: hide-loading-header 0s 2s forwards;
+        }
+        @keyframes show-static-page {
+          to { visibility: visible; max-height: none; overflow: visible; }
+        }
+        @keyframes hide-loading-header {
+          to { display: none; }
+        }
+      }
+    </style>
 
     <!-- Primary SEO -->
     <title>Stationery Point, Vyttila | Below MRP Stationery &amp; Art</title>
