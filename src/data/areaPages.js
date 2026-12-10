@@ -18,41 +18,85 @@ const DEST = 'Stationery Point, Katti Tower, Janatha Junction, Vyttila, Kochi';
 export const directionsUrl = (origin) =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(DEST)}`;
 
+const FAQ = {
+  quote: {
+    q: 'How do I request a quote?',
+    a: 'Send your list and quantities on WhatsApp. You can type the list or attach a photo or PDF.',
+  },
+  school: {
+    q: 'How do I send a school stationery list?',
+    a: 'Send the list on WhatsApp as a typed message, photo or PDF. We will reply with prices and availability.',
+  },
+  availability: {
+    q: 'How do I check whether an item is in stock?',
+    a: 'Send the product name, brand or size on WhatsApp. We will confirm availability and price.',
+  },
+  collection: {
+    q: 'Where do I collect my order?',
+    a: 'Collect your order from Stationery Point at Katti Tower, Janatha Junction, Vyttila.',
+  },
+  walkIn: {
+    q: 'Can I visit without ordering ahead?',
+    a: 'Yes. The shop is open Monday to Saturday, 9:30 am to 8:00 pm.',
+  },
+  parking: {
+    q: 'Is parking available?',
+    a: 'Free parking is available at the shop.',
+  },
+  gst: {
+    q: 'Can I get a GST invoice?',
+    a: 'GST invoices are available for office and bulk orders. Include your business name when requesting a quote.',
+  },
+  delivery: {
+    q: 'Which orders are eligible for delivery?',
+    a: 'Delivery is available for corporate orders, subject to terms and conditions. Ask us to confirm delivery for your order.',
+  },
+  diaries: {
+    q: 'What is the minimum order for personalised diaries?',
+    a: 'The minimum order for 2027 diaries with a company name is 100. Ask us to confirm the lead time.',
+  },
+  bulk: {
+    q: 'How do I request bulk pricing?',
+    a: 'Send the products and quantities on WhatsApp for a quote.',
+  },
+  monthly: {
+    q: 'Can I request a quote for a recurring supply list?',
+    a: 'Send the list and quantities when you need to restock. We quote each order separately.',
+  },
+  gifts: {
+    q: 'How do I enquire about return gifts?',
+    a: 'Send the quantity and budget per gift on WhatsApp. We will reply with available options and prices.',
+  },
+  partial: {
+    q: 'Can I request only some items on the list?',
+    a: 'Yes. Send the items and quantities you need.',
+  },
+};
+
 export const areaPages = [
   {
     slug: 'stationery-kakkanad-infopark',
     area: 'Kakkanad and Infopark',
     navLabel: 'Kakkanad & Infopark',
-    title: 'Stationery for Kakkanad & Infopark | Stationery Point',
-    description:
-      'Office stationery for Kakkanad & Infopark: copier paper, files, pens and 2027 custom diaries below MRP with GST invoices. Send your supply list on WhatsApp.',
-    eyebrow: 'For Kakkanad & Infopark offices',
+    title: 'Office stationery for Kakkanad and Infopark | Stationery Point',
+    description: 'Request a quote for office stationery or personalised 2027 diaries. Orders can be collected at Janatha Junction, Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
     h1: 'Office stationery for Kakkanad and Infopark',
-    lead:
-      'Send your office supply list on WhatsApp and we reply with prices. Below MRP, GST invoice, and delivery for corporate orders (T&C apply). Or collect it from our shop at Janatha Junction, Vyttila.',
+    lead: 'Request a quote for office stationery or personalised 2027 diaries. Orders can be collected at Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, we are an office in Kakkanad / Infopark. Our supply list: ',
     directionsFrom: 'Infopark, Kakkanad, Kochi',
-    tilesHeading: 'What offices order from us',
+    localGuide: {
+      heading: 'Requesting an office stationery quote',
+      items: [
+        'List each item with its specifications and quantity. For copier paper, include the size, paper weight and number of reams.',
+        'Include your business name if you need a GST invoice.',
+        'For corporate delivery, include the building and campus. Stationery Point will confirm whether delivery is available for your order.',
+      ],
+    },
+    tilesHeading: 'Office supplies',
     collections: ['copier-paper', 'pens', 'whiteboards', 'tapes', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Do you deliver to Infopark and Kakkanad?',
-        a: 'Yes, for corporate orders (T&C apply). Send your list on WhatsApp and we confirm price and delivery together.',
-      },
-      {
-        q: 'Do you give a GST invoice?',
-        a: 'Yes. Bulk and office orders get a GST invoice and volume pricing below MRP.',
-      },
-      {
-        q: 'Is there a minimum order?',
-        a: 'Not for asking. Send your list with quantities and we quote for it. The 2027 diaries with your company name start at 100 pieces and are ready in about 10 days.',
-      },
-      {
-        q: 'Can we send a list as a photo or PDF?',
-        a: 'Yes. A photo of a handwritten list, a PDF or a typed list all work on WhatsApp.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.delivery, FAQ.diaries],
     related: ['stationery-shop-panampilly-nagar', 'stationery-shop-vyttila-nh-bypass'],
     landingLinks: ['corporate-diaries-kochi', 'office-stationery-kochi'],
   },
@@ -60,36 +104,24 @@ export const areaPages = [
     slug: 'stationery-shop-panampilly-nagar',
     area: 'Panampilly Nagar',
     navLabel: 'Panampilly Nagar',
-    title: 'Stationery near Panampilly Nagar | Stationery Point',
-    description:
-      'School stationery, art supplies and return gifts near Panampilly Nagar, below MRP. Send your school list on WhatsApp and collect in Vyttila.',
-    eyebrow: 'Near Panampilly Nagar',
+    title: 'Stationery and art supplies near Panampilly Nagar | Stationery Point',
+    description: 'Browse school stationery, art supplies and return gifts at our Vyttila shop.',
+    eyebrow: 'Stationery Point, Vyttila',
     h1: 'Stationery and art supplies near Panampilly Nagar',
-    lead:
-      'School lists, art materials and return gifts, all below MRP. Send the list on WhatsApp and we pack it before you arrive at Janatha Junction, Vyttila.',
+    lead: 'Browse school stationery, art supplies and return gifts at our Vyttila shop.',
     waMessage: 'Hi Stationery Point, I am near Panampilly Nagar. My list: ',
     directionsFrom: 'Panampilly Nagar, Kochi',
-    tilesHeading: 'What families nearby come in for',
+    localGuide: {
+      heading: 'Art materials for a class',
+      items: [
+        'Check the teacher’s materials list for the paper size, drawing medium and any specified colours.',
+        'If the list calls for a particular brand or set, send the wording when you request a quote so we can check the exact item.',
+      ],
+    },
+    tilesHeading: 'Stationery, art supplies and gifts',
     collections: ['notebooks', 'school-bags', 'colour-pencils', 'sketch', 'crayons', 'brushes', 'craft-material', 'return-gifts'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can I send my child’s school list?',
-        a: 'Yes. Send a photo or PDF of the list on WhatsApp. We reply with prices and pack it so you can collect it quickly.',
-      },
-      {
-        q: 'Which art brands do you carry?',
-        a: 'Camel (Camlin), DOMS, Faber-Castell, Posca and Fevicryl are in our catalogue. If you need something specific, ask on WhatsApp first.',
-      },
-      {
-        q: 'Do you deliver to Panampilly Nagar?',
-        a: 'Delivery is for corporate orders (T&C apply). For home orders, send your list and collect it ready-packed at the shop.',
-      },
-      {
-        q: 'When are you open?',
-        a: 'Monday to Saturday, 9:30 AM to 8:00 PM. Closed on Sunday.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.availability, FAQ.walkIn],
     related: ['stationery-kakkanad-infopark', 'stationery-shop-vyttila-nh-bypass'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi', 'return-gifts-kochi'],
   },
@@ -97,36 +129,28 @@ export const areaPages = [
     slug: 'stationery-shop-vyttila-nh-bypass',
     area: 'Vyttila',
     navLabel: 'Vyttila NH Bypass',
-    title: 'Stationery Shop near Vyttila NH Bypass | Stationery Point',
-    description:
-      'Stationery shop near NH 66 bypass, Vyttila: office supplies, copier paper and 2027 corporate diaries below MRP with GST invoice. Stop by or order on WhatsApp.',
-    eyebrow: 'Near the NH Bypass, Vyttila',
-    h1: 'Stationery shop near the NH Bypass, Vyttila',
-    lead:
-      'For showrooms, offices and clinics along the NH 66 bypass, and anyone passing through Vyttila. Copier paper, pens, files and 2027 diaries with your company name, below MRP with a GST invoice. Send your list on WhatsApp or stop in. Free parking.',
+    title: 'Stationery shop near the NH 66 bypass, Vyttila | Stationery Point',
+    description: 'Stationery Point is at Janatha Junction, off the NH 66 bypass. The shop stocks office supplies, including copier paper and pens.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery shop near the NH 66 bypass, Vyttila',
+    lead: 'Stationery Point is at Janatha Junction, off the NH 66 bypass. The shop stocks office supplies, including copier paper and pens.',
     waMessage: 'Hi Stationery Point, we are near the NH Bypass, Vyttila. Our list: ',
     directionsFrom: 'Vyttila Junction, Kochi',
-    tilesHeading: 'What businesses on the bypass order',
+    localGuide: {
+      heading: 'Arriving at Vyttila Mobility Hub',
+      items: [
+        'If you arrive by bus or Water Metro at the Mobility Hub, use Vyttila Junction as your point of reference for the shop.',
+        'Use the terminal map to plan your arrival at the Mobility Hub.',
+      ],
+      source: {
+        label: 'Vyttila terminal map and information',
+        href: 'https://watermetro.co.in/terminal/Vytilla',
+      },
+    },
+    tilesHeading: 'Office supplies',
     collections: ['copier-paper', 'pens', 'whiteboards', 'tapes', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Where exactly is the shop?',
-        a: 'Ground Floor, Katti Tower, Jr Janatha Rd, Janatha Junction, Vyttila, opposite Metro Pillar No. 837. Free parking is available.',
-      },
-      {
-        q: 'Do you deliver to offices and showrooms on the bypass?',
-        a: 'Yes, for corporate orders (T&C apply). Send your list on WhatsApp and we confirm price and delivery together.',
-      },
-      {
-        q: 'Do you give a GST invoice?',
-        a: 'Yes. Bulk and office orders get a GST invoice and volume pricing below MRP.',
-      },
-      {
-        q: 'When are you open?',
-        a: 'Monday to Saturday, 9:30 AM to 8:00 PM. Closed on Sunday.',
-      },
-    ],
+    faqs: [FAQ.parking, FAQ.delivery, FAQ.gst],
     related: ['stationery-kakkanad-infopark', 'stationery-shop-panampilly-nagar'],
     landingLinks: ['office-stationery-kochi', 'wholesale-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -134,36 +158,28 @@ export const areaPages = [
     slug: 'stationery-shop-thykoodam',
     area: 'Thykoodam',
     navLabel: 'Thykoodam',
-    title: 'Stationery Shop in Thykoodam | Stationery Point',
-    description:
-      'Everyday stationery for Thykoodam: pens, notebooks and school lists packed for quick pickup at our Vyttila shop, priced below MRP. Send your list on WhatsApp.',
-    eyebrow: 'For Thykoodam and the Vyttila area',
-    h1: 'Everyday stationery for Thykoodam',
-    lead:
-      'Pens, notebooks and school lists for families in Thykoodam. Walk in for the everyday items, or send your list on WhatsApp and we pack it so you can collect it quickly at Janatha Junction, Vyttila.',
+    title: 'Stationery near Thykoodam | Stationery Point',
+    description: 'Shop for pens, notebooks and school stationery at Janatha Junction, Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery near Thykoodam',
+    lead: 'Shop for pens, notebooks and school stationery at Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Thykoodam. My list: ',
     directionsFrom: 'Thykoodam, Kochi',
-    tilesHeading: 'Everyday stationery for Thykoodam',
+    localGuide: {
+      heading: 'Planning a metro trip',
+      items: [
+        'Check for trains towards Aluva on Kochi Metro’s Thaikoodam station page. Alight at Vyttila for the shop.',
+        'From Vyttila Junction, follow S.A. Road towards Kadavanthra to the shop at Janatha Junction.',
+      ],
+      source: {
+        label: 'Thaikoodam station information',
+        href: 'https://corporate.kochimetro.org/stations/thaikoodam',
+      },
+    },
+    tilesHeading: 'Everyday stationery',
     collections: ['notebooks', 'pens', 'colour-pencils', 'crayons', 'tapes', 'school-bags'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can I buy a few everyday items without ordering ahead?',
-        a: 'Yes. Walk in during opening hours, Monday to Saturday, 9:30 AM to 8:00 PM. Closed on Sunday.',
-      },
-      {
-        q: 'How do school lists work for a family?',
-        a: 'Send a photo or PDF of the list on WhatsApp, or type it out. We reply with prices and pack the order so it is ready to collect.',
-      },
-      {
-        q: 'Where is the shop from Thykoodam?',
-        a: 'Ground Floor, Katti Tower, Jr Janatha Rd, Janatha Junction, Vyttila, opposite Metro Pillar No. 837. Free parking is available.',
-      },
-      {
-        q: 'Do I need to buy a set quantity?',
-        a: 'No. There is no fixed minimum to ask. Send a short list or a full one and we quote for it.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.walkIn],
     related: ['stationery-shop-vyttila-nh-bypass', 'stationery-shop-petta'],
     landingLinks: ['school-stationery-kochi', 'office-stationery-kochi'],
   },
@@ -171,36 +187,24 @@ export const areaPages = [
     slug: 'stationery-shop-maradu',
     area: 'Maradu',
     navLabel: 'Maradu',
-    title: 'School Lists and Craft in Maradu | Stationery Point',
-    description:
-      'School lists, craft supplies and birthday return gifts for Maradu families, below MRP. Send the list as a photo, PDF or typed message and collect it in Vyttila.',
-    eyebrow: 'For Maradu flats and families',
-    h1: 'School lists, craft and return gifts for Maradu families',
-    lead:
-      'Apartment families in Maradu can send a school list, a craft order or birthday return gifts in one WhatsApp message. We reply with prices and pack the order so it is ready when you reach Janatha Junction, Vyttila.',
+    title: 'School stationery and craft supplies near Maradu | Stationery Point',
+    description: 'Stationery Point stocks school stationery, craft materials and return gifts at its shop in Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School stationery and craft supplies near Maradu',
+    lead: 'Stationery Point stocks school stationery, craft materials and return gifts at its shop in Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Maradu. My list: ',
     directionsFrom: 'Maradu, Kochi',
-    tilesHeading: 'What Maradu families order',
+    localGuide: {
+      heading: 'Preparing materials for a group craft activity',
+      items: [
+        'Include the number of participants and how many sheets or pieces each person needs.',
+        'List shared supplies separately from individual materials so the quote reflects both quantities.',
+      ],
+    },
+    tilesHeading: 'School, craft and party supplies',
     collections: ['notebooks', 'school-bags', 'craft-material', 'return-gifts', 'crayons', 'colour-pencils'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can you put together return gifts for a birthday party?',
-        a: 'Yes. Tell us the number of guests and your budget on WhatsApp. We reply with a price before you collect.',
-      },
-      {
-        q: 'Do you stock craft kits for children?',
-        a: 'We stock craft material and crayons. Send the project list on WhatsApp and we reply with prices.',
-      },
-      {
-        q: 'Where do we collect the order?',
-        a: 'From the shop at Ground Floor, Katti Tower, Jr Janatha Rd, Janatha Junction, Vyttila. Parking is free.',
-      },
-      {
-        q: 'Can I type the school list instead of sending a photo?',
-        a: 'Yes. A typed message on WhatsApp works as well as a photo or PDF.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.gifts, FAQ.collection],
     related: ['stationery-shop-thykoodam', 'stationery-shop-vennala'],
     landingLinks: ['school-stationery-kochi', 'return-gifts-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -208,36 +212,28 @@ export const areaPages = [
     slug: 'stationery-shop-petta',
     area: 'Petta',
     navLabel: 'Petta',
-    title: 'Order on WhatsApp from Petta | Stationery Point',
-    description:
-      'Order school and office stationery on WhatsApp from Petta, then collect at our shop opposite Metro Pillar No. 837, Vyttila. Below MRP, with GST invoice.',
-    eyebrow: 'For Petta and the metro line',
-    h1: 'Order from Petta on WhatsApp, collect at Vyttila',
-    lead:
-      'Riding the metro from Petta? Send your school or office list on the way and we reply with prices. Collect the packed order at the shop, opposite Metro Pillar No. 837 at Janatha Junction.',
+    title: 'School and office stationery near Petta | Stationery Point',
+    description: 'Request a quote on WhatsApp or visit the shop at Janatha Junction, Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School and office stationery near Petta',
+    lead: 'Request a quote on WhatsApp or visit the shop at Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Petta. My list: ',
     directionsFrom: 'Petta, Kochi',
-    tilesHeading: 'School and office orders from Petta',
+    localGuide: {
+      heading: 'Collecting an order on a metro trip',
+      items: [
+        'Wait for the shop to confirm stock, prices and collection details before starting your trip from Petta.',
+        'If someone else is collecting, forward the order confirmation so they have the item list and agreed price.',
+      ],
+      source: {
+        label: 'Petta station information',
+        href: 'https://corporate.kochimetro.org/stations/petta',
+      },
+    },
+    tilesHeading: 'School and office supplies',
     collections: ['school-bags', 'copier-paper', 'pens', 'notebooks', 'tapes', 'diaries'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'How do I order before I set off?',
-        a: 'Send your list on WhatsApp first. We reply with prices and pack the order, so it is ready when you reach the shop.',
-      },
-      {
-        q: 'Does an office get a GST invoice?',
-        a: 'Yes. Office and bulk orders get a GST invoice and volume pricing below MRP.',
-      },
-      {
-        q: 'Where is the shop from the metro?',
-        a: 'The shop is opposite Metro Pillar No. 837, at Janatha Junction, Vyttila. Free parking is available for those who come by car.',
-      },
-      {
-        q: 'Can Petta orders be delivered to us?',
-        a: 'Delivery is for corporate orders only (T&C apply). Home orders and family school lists are collected from the shop.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.collection, FAQ.gst],
     related: ['art-supplies-thripunithura', 'stationery-shop-thykoodam'],
     landingLinks: ['school-stationery-kochi', 'office-stationery-kochi'],
   },
@@ -245,36 +241,24 @@ export const areaPages = [
     slug: 'stationery-shop-vennala',
     area: 'Vennala',
     navLabel: 'Vennala',
-    title: 'Stationery for Vennala Homes and Offices | Stationery Point',
-    description:
-      'School lists and small-office supplies for Vennala homes and offices, quoted below MRP on WhatsApp. Collect the packed order from our Vyttila shop.',
-    eyebrow: 'For Vennala homes and small offices',
-    h1: 'School lists and small-office supplies for Vennala',
-    lead:
-      'Homes and small offices in Vennala can put the school list and the office order in one WhatsApp message. We reply with a price for each line, and you collect the packed order from Janatha Junction, Vyttila.',
+    title: 'School and office stationery near Vennala | Stationery Point',
+    description: 'Stationery Point stocks school and office supplies at Janatha Junction, Vyttila. Send both lists together if you need a quote.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School and office stationery near Vennala',
+    lead: 'Stationery Point stocks school and office supplies at Janatha Junction, Vyttila. Send both lists together if you need a quote.',
     waMessage: 'Hi Stationery Point, I am in Vennala. My list: ',
     directionsFrom: 'Vennala, Kochi',
-    tilesHeading: 'For homes and small offices in Vennala',
+    localGuide: {
+      heading: 'Requesting a whiteboard quote',
+      items: [
+        'Measure the wall space and state the board width and height you need.',
+        'Specify whether the board needs to hold magnets, and ask what mounting hardware is included.',
+      ],
+    },
+    tilesHeading: 'School and office supplies',
     collections: ['school-bags', 'notebooks', 'pens', 'tapes', 'copier-paper', 'whiteboards'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can a small office order only a few items?',
-        a: 'Yes. There is no fixed minimum to ask. Send the list with quantities and we quote for it.',
-      },
-      {
-        q: 'Can I send the school list and the office order together?',
-        a: 'Yes. Put both in one WhatsApp message, or send two files. We reply with a price for each.',
-      },
-      {
-        q: 'Will a small office get a GST bill?',
-        a: 'Yes, office and bulk orders get a GST invoice. Ask for it when you send the list.',
-      },
-      {
-        q: 'Is there free parking for a car?',
-        a: 'Yes. Free parking is available at the Vyttila shop, Ground Floor, Katti Tower.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.parking],
     related: ['stationery-shop-maradu', 'stationery-palarivattom'],
     landingLinks: ['office-stationery-kochi', 'school-stationery-kochi'],
   },
@@ -282,36 +266,28 @@ export const areaPages = [
     slug: 'stationery-shop-eroor',
     area: 'Eroor',
     navLabel: 'Eroor',
-    title: 'Full School Stationery Lists for Eroor | Stationery Point',
-    description:
-      'Full school stationery lists for Eroor families: notebooks, school bags and colour pencils, packed below MRP. Send the list on WhatsApp and collect in Vyttila.',
-    eyebrow: 'For Eroor school families',
-    h1: 'Full school lists for Eroor, packed and ready to collect',
-    lead:
-      'Families in Eroor can send the whole school list in one go, with notebooks, pencils and bags. We reply with prices, pack every line together, and you collect it from Janatha Junction, Vyttila.',
+    title: 'School stationery near Eroor | Stationery Point',
+    description: 'Browse notebooks, pencils and school bags. For a school stationery list, ask us to confirm prices and availability before travelling.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School stationery near Eroor',
+    lead: 'Browse notebooks, pencils and school bags. For a school stationery list, ask us to confirm prices and availability before travelling.',
     waMessage: 'Hi Stationery Point, I am in Eroor. My list: ',
     directionsFrom: 'Eroor, Kochi',
-    tilesHeading: 'A full school list, packed',
+    localGuide: {
+      heading: 'Checking the school list before buying',
+      items: [
+        'Families at Bhavan’s Vidya Mandir, Eroor can check the school’s information and use the latest notice for their child’s class and academic year.',
+        'Send only the stationery items you still need. Keep any subject, page count or ruling specified in the notice.',
+      ],
+      source: {
+        label: 'Bhavan’s Vidya Mandir, Eroor school website',
+        href: 'https://www.bhavanseroor.ac.in/',
+      },
+    },
+    tilesHeading: 'School supplies',
     collections: ['notebooks', 'school-bags', 'colour-pencils', 'crayons', 'pens', 'sketch'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can you pack a whole school list in one order?',
-        a: 'Yes. Send the list and we pack every line together, so you make one pickup at the shop.',
-      },
-      {
-        q: 'Can we add a school bag to the list?',
-        a: 'School bags are part of our range. Mention the bag you need in your WhatsApp message.',
-      },
-      {
-        q: 'What if we only need some items from the list?',
-        a: 'Send just the items you need. We quote for the lines you send.',
-      },
-      {
-        q: 'Which colour pencil brands do you carry?',
-        a: 'Camel and DOMS colour pencils are in our catalogue. If the school names another brand, write it in your message and we confirm before you come.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.partial, FAQ.collection],
     related: ['stationery-shop-poonithura', 'art-supplies-thripunithura'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -319,36 +295,28 @@ export const areaPages = [
     slug: 'stationery-palarivattom',
     area: 'Palarivattom',
     navLabel: 'Palarivattom',
-    title: 'Palarivattom Office Supplies and Diaries | Stationery Point',
-    description:
-      'Copier paper, files and pens for Palarivattom offices, plus 2027 diaries with your name from 100 pieces. Below MRP, with a GST invoice.',
-    eyebrow: 'For Palarivattom offices and businesses',
-    h1: 'Copier paper, files and 2027 diaries for Palarivattom businesses',
-    lead:
-      'Offices and businesses in Palarivattom can send one supply list on WhatsApp. We quote copier paper, files and pens below MRP. The 2027 diaries carry your company name and start at 100 pieces.',
+    title: 'Office stationery near Palarivattom | Stationery Point',
+    description: 'Request a quote for copier paper, pens or personalised 2027 diaries from our Vyttila shop.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Office stationery near Palarivattom',
+    lead: 'Request a quote for copier paper, pens or personalised 2027 diaries from our Vyttila shop.',
     waMessage: 'Hi Stationery Point, we are an office in Palarivattom. Our list: ',
     directionsFrom: 'Palarivattom, Kochi',
-    tilesHeading: 'Office supplies ordered from Palarivattom',
+    localGuide: {
+      heading: 'Preparing a personalised diary order',
+      items: [
+        'Choose a diary design and include its code, the quantity and the exact company name to print on the cover.',
+        'Include the date you need the diaries so the shop can confirm the lead time before you order.',
+      ],
+      source: {
+        label: 'Personalised diary range and ordering details',
+        href: '/corporate-diaries-kochi',
+      },
+    },
+    tilesHeading: 'Office supplies and diaries',
     collections: ['copier-paper', 'pens', 'diaries', 'tapes', 'whiteboards', 'notebooks'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Can my company name go on the 2027 diaries?',
-        a: 'Yes. The diaries carry your company name. The minimum is 100 pieces, and they take about 10 days.',
-      },
-      {
-        q: 'Do you deliver to Palarivattom offices?',
-        a: 'Delivery is for corporate orders only (T&C apply). Send your list and we confirm the price and delivery together.',
-      },
-      {
-        q: 'Do office orders get a GST invoice?',
-        a: 'Yes. Bulk and office orders get a GST invoice and volume pricing below MRP.',
-      },
-      {
-        q: 'Can an office send copier paper and files in one message?',
-        a: 'Yes. Put the whole office list in one WhatsApp message and we reply with a price for each item.',
-      },
-    ],
+    faqs: [FAQ.gst, FAQ.delivery, FAQ.diaries],
     related: ['stationery-edappally', 'stationery-shop-vennala'],
     landingLinks: ['corporate-diaries-kochi', 'office-stationery-kochi'],
   },
@@ -356,36 +324,24 @@ export const areaPages = [
     slug: 'stationery-edappally',
     area: 'Edappally',
     navLabel: 'Edappally',
-    title: 'Bulk Office Stationery in Edappally | Stationery Point',
-    description:
-      'Bulk office stationery for Edappally offices, clinics and showrooms. Volume pricing and monthly restock lists, quoted on WhatsApp, with a GST invoice.',
-    eyebrow: 'For Edappally offices, clinics and showrooms',
-    h1: 'Bulk office stationery and monthly restocking for Edappally',
-    lead:
-      'For clinics, showrooms and offices in Edappally that restock every month. Send the quantities on WhatsApp and we quote the list again each time. Volume pricing is below MRP, with a GST invoice on bulk orders.',
+    title: 'Bulk office stationery near Edappally | Stationery Point',
+    description: 'Stationery Point quotes for bulk office stationery and recurring supply lists. Send the products and quantities on WhatsApp.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Bulk office stationery near Edappally',
+    lead: 'Stationery Point quotes for bulk office stationery and recurring supply lists. Send the products and quantities on WhatsApp.',
     waMessage: 'Hi Stationery Point, we are an office in Edappally. Our list: ',
     directionsFrom: 'Edappally, Kochi',
-    tilesHeading: 'Bulk and monthly supplies for Edappally',
+    localGuide: {
+      heading: 'Preparing a recurring supply list',
+      items: [
+        'Keep the product names and pack sizes from the previous order. Update the quantities for this order and specify the unit, such as boxes, packs or reams.',
+        'Mark items where a different brand or pack size is acceptable so the shop can quote available alternatives.',
+      ],
+    },
+    tilesHeading: 'Office supplies',
     collections: ['copier-paper', 'whiteboards', 'tapes', 'pens', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Can we set up a monthly list with the same items?',
-        a: 'Yes. Send the list with quantities, and send it again each month. We quote each one.',
-      },
-      {
-        q: 'What is volume pricing for bulk?',
-        a: 'Bulk orders get volume pricing below MRP. Send the quantities and we quote the price for the full order.',
-      },
-      {
-        q: 'Do clinics and showrooms get corporate delivery?',
-        a: 'Delivery is for corporate orders only (T&C apply). Ask on WhatsApp whether your order qualifies.',
-      },
-      {
-        q: 'Can staff diaries be ordered in bulk?',
-        a: 'Yes. The 2027 diaries carry your company name, start at 100 pieces and take about 10 days.',
-      },
-    ],
+    faqs: [FAQ.monthly, FAQ.bulk, FAQ.delivery],
     related: ['stationery-palarivattom', 'stationery-shop-kadavanthra'],
     landingLinks: ['wholesale-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -393,36 +349,28 @@ export const areaPages = [
     slug: 'art-supplies-thripunithura',
     area: 'Thripunithura',
     navLabel: 'Thripunithura',
-    title: 'Art Supplies for Thripunithura Artists | Stationery Point',
-    description:
-      'Brushes, sketchbooks, colours and craft material for Thripunithura painters, art students and hobbyists. Camel, DOMS and Faber-Castell, priced below MRP.',
-    eyebrow: 'For Thripunithura artists and hobbyists',
-    h1: 'Art supplies for painters, students and hobbyists in Thripunithura',
-    lead:
-      'Painters, art students and hobbyists in Thripunithura can shop brushes, sketchbooks, colours and craft material from our Vyttila shop. If you need one specific item, ask on WhatsApp before you travel.',
+    title: 'Art supplies near Thripunithura | Stationery Point',
+    description: 'Browse brushes, sketchbooks, paints and craft materials at Janatha Junction, Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Art supplies near Thripunithura',
+    lead: 'Browse brushes, sketchbooks, paints and craft materials at Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Thripunithura. My list: ',
     directionsFrom: 'Thripunithura, Kochi',
-    tilesHeading: 'Art and craft ordered by Thripunithura hobbyists',
+    localGuide: {
+      heading: 'Choosing supplies for a specific medium',
+      items: [
+        'For paper, include the sheet size and what you will use on it, such as watercolour, pencil or charcoal.',
+        'For brushes, include the shape and size if your materials list specifies them.',
+      ],
+      source: {
+        label: 'Art and craft supplies at Stationery Point',
+        href: '/art-and-craft-supplies-kochi',
+      },
+    },
+    tilesHeading: 'Art and craft supplies',
     collections: ['brushes', 'sketch', 'colour-pencils', 'craft-material', 'crayons'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'What art brands can I find here?',
-        a: 'Camel, DOMS, Faber-Castell, Posca and Fevicryl are in our catalogue. For a specific brand or item, ask on WhatsApp first.',
-      },
-      {
-        q: 'I need one specific item. What should I do before travelling?',
-        a: 'Send the item name on WhatsApp before you travel. We reply with the price and whether it is available.',
-      },
-      {
-        q: 'Do you have canvas for painting?',
-        a: 'Canvas is part of our art range. Ask on WhatsApp for the size you need.',
-      },
-      {
-        q: 'Can I park when I visit the shop?',
-        a: 'Yes. Free parking is available at the shop in Vyttila.',
-      },
-    ],
+    faqs: [FAQ.availability, FAQ.parking],
     related: ['stationery-shop-petta', 'stationery-shop-eroor'],
     landingLinks: ['art-and-craft-supplies-kochi', 'school-stationery-kochi'],
   },
@@ -430,36 +378,24 @@ export const areaPages = [
     slug: 'stationery-shop-chambakkara',
     area: 'Chambakkara',
     navLabel: 'Chambakkara',
-    title: 'Everyday Stationery in Chambakkara | Stationery Point',
-    description:
-      'Pens, notebooks and return gifts for Chambakkara, packed for quick pickup at our Vyttila shop and priced below MRP. Send a list on WhatsApp or walk in.',
-    eyebrow: 'For Chambakkara and nearby homes',
-    h1: 'Everyday pens, notebooks and return gifts for Chambakkara',
-    lead:
-      'For Chambakkara residents who need the everyday things fast: pens, a few notebooks, or a set of return gifts for an event. Send the list on WhatsApp so it is packed before you come, or walk in during opening hours.',
+    title: 'Stationery near Chambakkara | Stationery Point',
+    description: 'Find pens, notebooks and return gifts at the Stationery Point shop in Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery near Chambakkara',
+    lead: 'Find pens, notebooks and return gifts at the Stationery Point shop in Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Chambakkara. My list: ',
     directionsFrom: 'Chambakkara, Kochi',
-    tilesHeading: 'Everyday items for Chambakkara',
+    localGuide: {
+      heading: 'Preparing a return gift order',
+      items: [
+        'Give the event date and the number of gifts needed, including any spares.',
+        'If you need matching gifts or individual wrapping, ask about those requirements when you confirm availability and price.',
+      ],
+    },
+    tilesHeading: 'Stationery and return gifts',
     collections: ['pens', 'notebooks', 'return-gifts', 'tapes', 'school-bags', 'crayons'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can I buy a few items without ordering ahead?',
-        a: 'Yes. Walk in during opening hours and pick up what you need.',
-      },
-      {
-        q: 'How quickly can I collect a packed order?',
-        a: 'Send the list on WhatsApp and we pack it, so you can collect it quickly.',
-      },
-      {
-        q: 'Can we order return gifts for an event?',
-        a: 'Yes. Send the number of gifts and the event date on WhatsApp. We reply with the price.',
-      },
-      {
-        q: 'Do I need to plan parking for a short visit?',
-        a: 'Free parking is available at the shop, so a short visit does not need planning.',
-      },
-    ],
+    faqs: [FAQ.walkIn, FAQ.gifts, FAQ.parking],
     related: ['stationery-shop-kadavanthra', 'stationery-shop-thykoodam'],
     landingLinks: ['return-gifts-kochi', 'school-stationery-kochi'],
   },
@@ -467,36 +403,28 @@ export const areaPages = [
     slug: 'stationery-shop-kadavanthra',
     area: 'Kadavanthra',
     navLabel: 'Kadavanthra',
-    title: 'Kadavanthra Office and School Stationery | Stationery Point',
-    description:
-      'Supplies for small firms and school lists for families in Kadavanthra, packed for pickup in Vyttila. Below MRP, with a GST invoice for office and bulk orders.',
-    eyebrow: 'For Kadavanthra firms and families',
-    h1: 'Office supplies for small firms and school lists for Kadavanthra families',
-    lead:
-      'Small firms and families in Kadavanthra can both order from one shop. Send an office list for copier paper, files and pens, or a school list for the children. We reply with prices and pack the order for you.',
+    title: 'School and office stationery near Kadavanthra | Stationery Point',
+    description: 'Stationery Point stocks school and office stationery at Janatha Junction, Vyttila. Send your list on WhatsApp for prices and availability.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School and office stationery near Kadavanthra',
+    lead: 'Stationery Point stocks school and office stationery at Janatha Junction, Vyttila. Send your list on WhatsApp for prices and availability.',
     waMessage: 'Hi Stationery Point, we are an office in Kadavanthra. Our list: ',
     directionsFrom: 'Kadavanthra, Kochi',
-    tilesHeading: 'Office and school orders from Kadavanthra',
+    localGuide: {
+      heading: 'Checking school notices for your class',
+      items: [
+        'For Kendriya Vidyalaya Ernakulam, use the school’s official website to find notices. Confirm the requirements for your child’s class before buying.',
+        'If a particular item is required, keep the original wording on your quote request so the shop can check it.',
+      ],
+      source: {
+        label: 'Kendriya Vidyalaya Ernakulam notices',
+        href: 'https://ernakulam.kvs.ac.in/en/',
+      },
+    },
+    tilesHeading: 'School and office supplies',
     collections: ['copier-paper', 'pens', 'tapes', 'school-bags', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Can a small firm order without a large quantity?',
-        a: 'Yes. There is no fixed minimum to ask. Send the list and we quote it.',
-      },
-      {
-        q: 'Will the firm get a GST bill?',
-        a: 'Yes. Office and bulk orders get a GST invoice. Give the firm name when you send the list.',
-      },
-      {
-        q: 'Can we send the school list for our children?',
-        a: 'Yes. Send it as a photo, PDF or typed message on WhatsApp, and we pack it for collection.',
-      },
-      {
-        q: 'Are diaries only for big orders?',
-        a: 'No. Single 2027 diaries are sold at the counter. Diaries with your company name start at 100 pieces and take about 10 days.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.diaries],
     related: ['stationery-edappally', 'stationery-shop-chambakkara'],
     landingLinks: ['office-stationery-kochi', 'school-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -504,36 +432,24 @@ export const areaPages = [
     slug: 'stationery-shop-poonithura',
     area: 'Poonithura',
     navLabel: 'Poonithura',
-    title: 'Stationery for Poonithura Students | Stationery Point',
-    description:
-      'Exam stationery, school lists and craft projects for Poonithura students and families. Pens, notebooks and colour pencils, below MRP. Send the list on WhatsApp.',
-    eyebrow: 'For Poonithura students and families',
-    h1: 'School lists, exam stationery and craft projects for Poonithura',
-    lead:
-      'Students in Poonithura can order exam pens and notebooks, a school list, or craft supplies for a project. Send it on WhatsApp and we reply with prices for each line.',
+    title: 'School and craft supplies near Poonithura | Stationery Point',
+    description: 'Browse pens, notebooks and craft supplies at our shop in Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School and craft supplies near Poonithura',
+    lead: 'Browse pens, notebooks and craft supplies at our shop in Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Poonithura. My list: ',
     directionsFrom: 'Poonithura, Kochi',
-    tilesHeading: 'Study and craft for Poonithura students',
+    localGuide: {
+      heading: 'Checking an exam stationery list',
+      items: [
+        'Use the instructions issued for the exam to check permitted items, ink colour and any required pen type.',
+        'When checking availability, include the pen model or tip size if the instructions specify one.',
+      ],
+    },
+    tilesHeading: 'School and craft supplies',
     collections: ['pens', 'notebooks', 'craft-material', 'colour-pencils', 'sketch', 'brushes'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'What exam stationery can a student order?',
-        a: 'Pens and notebooks are the core items. Send the exam list and we reply with prices for each line.',
-      },
-      {
-        q: 'Can you pack a craft project list?',
-        a: 'Yes. Send the project list with craft material and colour pencils, and we pack it for pickup.',
-      },
-      {
-        q: 'Can a student order only some items from the list?',
-        a: 'Yes. Send the items you need and we quote for those lines.',
-      },
-      {
-        q: 'What is the quickest way to order before exams?',
-        a: 'Send the exam list on WhatsApp with the number of each item. We reply with prices so you can collect it packed.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.partial, FAQ.collection],
     related: ['stationery-shop-eroor', 'stationery-shop-thykoodam'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -541,36 +457,28 @@ export const areaPages = [
     slug: 'stationery-shop-thevara',
     area: 'Thevara',
     navLabel: 'Thevara',
-    title: 'Thevara Student Stationery and Art Supplies | Stationery Point',
-    description:
-      'Notebooks, sketch and craft material and exam pens for students in Thevara, below MRP. Send the whole list in one WhatsApp message.',
-    eyebrow: 'For students in Thevara',
-    h1: 'Assignment, project and sketch supplies for Thevara students',
-    lead:
-      'Students in Thevara can order notebooks, sketch and craft material and exam pens from one list. Send it on WhatsApp and we reply with prices for each line, then pack the order for collection.',
+    title: 'Stationery and art supplies near Thevara | Stationery Point',
+    description: 'The Vyttila shop stocks notebooks, pens, sketchbooks and craft materials for study and projects.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery and art supplies near Thevara',
+    lead: 'The Vyttila shop stocks notebooks, pens, sketchbooks and craft materials for study and projects.',
     waMessage: 'Hi Stationery Point, I am a student in Thevara. My list: ',
     directionsFrom: 'Thevara, Kochi',
-    tilesHeading: 'Project and sketch supplies for Thevara students',
+    localGuide: {
+      heading: 'Buying materials for a college assignment',
+      items: [
+        'Check the assignment brief for paper size, page format and submission requirements before buying materials.',
+        'Students at Sacred Heart College, Thevara can find the relevant department on the college website for questions about course requirements.',
+      ],
+      source: {
+        label: 'Sacred Heart College department directory',
+        href: 'https://www.shcollege.ac.in/department/',
+      },
+    },
+    tilesHeading: 'Stationery and project supplies',
     collections: ['notebooks', 'sketch', 'colour-pencils', 'pens', 'copier-paper', 'craft-material'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can a student order notebooks for the whole semester in one go?',
-        a: 'Yes. Send the notebook list and we reply with a price for each line.',
-      },
-      {
-        q: 'Do you have drawing material for an art assignment?',
-        a: 'Yes. Send the list with the sketchbooks and colour pencils you need, and we quote every line before we pack it.',
-      },
-      {
-        q: 'Can I buy exam pens from a short list?',
-        a: 'Yes. Type the pens and the number you need on WhatsApp. There is no fixed minimum to ask.',
-      },
-      {
-        q: 'Can I send a list as a photo from my phone?',
-        a: 'Yes. Photos, PDFs and typed lists are all accepted on WhatsApp. We reply with prices and pack the order for collection.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.availability],
     related: ['stationery-shop-panampilly-nagar', 'stationery-shop-maradu'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -578,36 +486,24 @@ export const areaPages = [
     slug: 'stationery-ravipuram',
     area: 'Ravipuram',
     navLabel: 'Ravipuram',
-    title: 'MG Road Office Restock in Ravipuram | Stationery Point',
-    description:
-      'Copier paper, pens, files and tapes for Ravipuram offices, shops and clinics. Send one list on WhatsApp and we reply with prices. GST invoice for offices.',
-    eyebrow: 'For Ravipuram offices, shops and clinics',
-    h1: 'Restock copier paper, pens, files and tapes for Ravipuram offices',
-    lead:
-      'Offices, shops and clinics along the southern stretch of MG Road can restock from one list. Send it in a single WhatsApp message and we reply with prices, then pack the order for you to collect.',
+    title: 'Office stationery near Ravipuram | Stationery Point',
+    description: 'Request a quote for office supplies such as copier paper, pens and tape. Collect your order from our shop in Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Office stationery near Ravipuram',
+    lead: 'Request a quote for office supplies such as copier paper, pens and tape. Collect your order from our shop in Vyttila.',
     waMessage: 'Hi Stationery Point, we are in Ravipuram. Our restock list: ',
     directionsFrom: 'Ravipuram, Kochi',
-    tilesHeading: 'Office and clinic restock from Ravipuram',
+    localGuide: {
+      heading: 'Matching supplies to existing equipment',
+      items: [
+        'When replacing a stapler refill or printer cartridge, send the model number from the current pack or device.',
+        'For packing tape, include the roll width and quantity. Mention clear or brown tape if the colour matters for the job.',
+      ],
+    },
+    tilesHeading: 'Office supplies',
     collections: ['copier-paper', 'pens', 'tapes', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Can a shop on MG Road send one list for the whole month?',
-        a: 'Yes. Send the restock list in one WhatsApp message and we reply with a price for each line.',
-      },
-      {
-        q: 'Do you issue a GST invoice for a clinic or a shop?',
-        a: 'We issue a GST invoice for office and bulk orders. Add your business name to the list message.',
-      },
-      {
-        q: 'Can files and tapes go on the same order as copier paper?',
-        a: 'Yes. Put files, tapes and copier paper on one list. We reply with prices and pack the whole order for collection.',
-      },
-      {
-        q: 'Do we need to know the exact quantity before we send the list?',
-        a: 'No. Send the quantities you think you need, and we reply with prices for each line.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.collection],
     related: ['stationery-shop-kadavanthra', 'stationery-shop-thevara'],
     landingLinks: ['office-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -615,36 +511,24 @@ export const areaPages = [
     slug: 'stationery-shop-jawahar-nagar',
     area: 'Jawahar Nagar',
     navLabel: 'Jawahar Nagar',
-    title: 'Jawahar Nagar School Lists, Line by Line | Stationery Point',
-    description:
-      'Parents in Jawahar Nagar: send the school list as a photo. We price every line and pack it for you to collect in Vyttila. Below MRP, no fixed minimum to ask.',
-    eyebrow: 'For Jawahar Nagar parents',
-    h1: 'Send the school list as a photo and we pack every line for Jawahar Nagar',
-    lead:
-      'Parents in Jawahar Nagar can do the whole school list in one go. Take a photo of the list and send it on WhatsApp. We price each line, pack the order, and you collect it from the shop in Vyttila.',
+    title: 'School stationery near Jawahar Nagar | Stationery Point',
+    description: 'Browse school stationery and bags at our Vyttila shop, or send your stationery list on WhatsApp to check prices and availability.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'School stationery near Jawahar Nagar',
+    lead: 'Browse school stationery and bags at our Vyttila shop, or send your stationery list on WhatsApp to check prices and availability.',
     waMessage: 'Hi Stationery Point, I am a parent in Jawahar Nagar. The school list is attached: ',
     directionsFrom: 'Jawahar Nagar, Kadavanthra, Kochi',
-    tilesHeading: 'School lists for Jawahar Nagar families',
+    localGuide: {
+      heading: 'Checking school bag size',
+      items: [
+        'Check whether the school specifies a bag style or size. If the bag needs to hold larger books or folders, note their dimensions.',
+        'Ask for the bag’s usable dimensions before choosing a model, especially if the item needs to fit inside a zipped compartment.',
+      ],
+    },
+    tilesHeading: 'School supplies',
     collections: ['school-bags', 'notebooks', 'pens', 'colour-pencils', 'crayons', 'tapes'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'What if the school list is handwritten?',
-        a: 'Send a clear photo or PDF of it. You can also type the lines on WhatsApp.',
-      },
-      {
-        q: 'Will you price every line on the list?',
-        a: 'Yes. We reply with a price for each line, so you can see the total before you collect.',
-      },
-      {
-        q: 'Can I collect only some of the school items?',
-        a: 'Yes. Tell us which lines you want, and we quote and pack only those.',
-      },
-      {
-        q: 'Do you pack school bags as well?',
-        a: 'Yes. Add a school bag to the list and we quote it with the rest of the order.',
-      },
-    ],
+    faqs: [FAQ.school, FAQ.partial, FAQ.collection],
     related: ['stationery-shop-kadavanthra', 'stationery-shop-gandhi-nagar'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -652,36 +536,24 @@ export const areaPages = [
     slug: 'stationery-shop-gandhi-nagar',
     area: 'Gandhi Nagar',
     navLabel: 'Gandhi Nagar',
-    title: 'Home Office Supplies in Gandhi Nagar, Kochi | Stationery Point',
-    description:
-      'Printer paper, pens, files and whiteboards for home offices and small offices in Gandhi Nagar. 2027 company diaries from 100 pieces. Send your list on WhatsApp.',
-    eyebrow: 'For home offices and small offices in Gandhi Nagar',
-    h1: 'Printer paper, pens, files and whiteboards for Gandhi Nagar offices',
-    lead:
-      'Home offices and small offices in Gandhi Nagar can order the basics from one list. Send printer paper, pens, files and whiteboards on WhatsApp, and we reply with prices. 2027 diaries with your company name are also available.',
+    title: 'Office stationery near Gandhi Nagar | Stationery Point',
+    description: 'Request a quote for copier paper, pens, whiteboards or personalised 2027 diaries.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Office stationery near Gandhi Nagar',
+    lead: 'Request a quote for copier paper, pens, whiteboards or personalised 2027 diaries.',
     waMessage: 'Hi Stationery Point, we run a small office in Gandhi Nagar. Our list: ',
     directionsFrom: 'Gandhi Nagar, Kochi',
-    tilesHeading: 'Home office and small office supplies',
+    localGuide: {
+      heading: 'Choosing paper for an office printer',
+      items: [
+        'Check the printer manual for supported paper sizes and weights. Paper weight on a pack is usually marked in gsm.',
+        'When requesting a quote, state the size, weight and number of reams, and mention any brand specified by your office.',
+      ],
+    },
+    tilesHeading: 'Office supplies and diaries',
     collections: ['copier-paper', 'pens', 'whiteboards', 'notebooks', 'diaries'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Is there a minimum order for printer paper?',
-        a: 'There is no fixed minimum to ask. Tell us the quantity and we reply with the price.',
-      },
-      {
-        q: 'Can we add a whiteboard to the same order?',
-        a: 'Yes. Add whiteboards and pens to the same message, and we reply with a price for each line.',
-      },
-      {
-        q: 'Can a small office order 2027 diaries?',
-        a: 'Yes. Diaries with your company name start at 100 pieces, and the order is ready in about 10 days.',
-      },
-      {
-        q: 'Can a home office get a GST invoice?',
-        a: 'Office and bulk orders get a GST invoice. Write the business name on the list.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.diaries],
     related: ['stationery-shop-kadavanthra', 'stationery-ravipuram'],
     landingLinks: ['office-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -689,36 +561,28 @@ export const areaPages = [
     slug: 'stationery-shop-giri-nagar',
     area: 'Giri Nagar',
     navLabel: 'Giri Nagar',
-    title: 'Kids Art and Party Return Gifts in Giri Nagar | Stationery Point',
-    description:
-      'Crayons, colour pencils and craft material for kids in Giri Nagar, plus party return gifts chosen to your budget per head. Send your list on WhatsApp.',
-    eyebrow: 'For Giri Nagar families and birthday parties',
-    h1: 'Art and craft for kids and return gifts for Giri Nagar parties',
-    lead:
-      'Children in Giri Nagar can order crayons, colour pencils and craft material for a hobby. Planning a birthday party? Tell us a budget per head and a quantity, and we reply with options and prices.',
+    title: 'Art supplies and return gifts near Giri Nagar | Stationery Point',
+    description: 'Browse drawing supplies, craft materials and return gifts at the Stationery Point shop in Vyttila.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Art supplies and return gifts near Giri Nagar',
+    lead: 'Browse drawing supplies, craft materials and return gifts at the Stationery Point shop in Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Giri Nagar. We need: ',
     directionsFrom: 'Giri Nagar, Kochi',
-    tilesHeading: 'Hobbies and party packs from Giri Nagar',
+    localGuide: {
+      heading: 'Preparing a school stationery list',
+      items: [
+        'For Bhavan’s Vidya Mandir, Girinagar, use the school website’s textbook section and check the latest notice for your child’s class before buying.',
+        'To request a stationery quote, send the items you need on WhatsApp. For notebooks, include the size, ruling and quantity specified by the school.',
+      ],
+      source: {
+        label: 'Bhavan’s Vidya Mandir, Girinagar school website',
+        href: 'https://www.bhavansgirinagar.ac.in/',
+      },
+    },
+    tilesHeading: 'Art, craft and return gifts',
     collections: ['crayons', 'colour-pencils', 'craft-material', 'sketch', 'brushes', 'return-gifts'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'What can my child order for a drawing hobby?',
-        a: 'Crayons, colour pencils, sketch material and brushes can all be ordered. Send the list and we reply with a price for each line.',
-      },
-      {
-        q: 'How do you price return gifts for a party?',
-        a: 'Tell us a budget per head and the quantity. We reply with options and prices from what the shop carries.',
-      },
-      {
-        q: 'Can I order craft material for a child project?',
-        a: 'Yes. Send the list with the craft material, and we reply with prices and pack it for collection.',
-      },
-      {
-        q: 'How do I send the party list?',
-        a: 'Message us on WhatsApp with the number of guests and the budget per head. You can also send a photo of a list.',
-      },
-    ],
+    faqs: [FAQ.availability, FAQ.gifts],
     related: ['stationery-shop-kadavanthra', 'stationery-shop-jawahar-nagar'],
     landingLinks: ['art-and-craft-supplies-kochi', 'school-stationery-kochi'],
   },
@@ -726,36 +590,24 @@ export const areaPages = [
     slug: 'stationery-shop-ponnurunni',
     area: 'Ponnurunni',
     navLabel: 'Ponnurunni',
-    title: 'Family Notebooks and Pens in Ponnurunni | Stationery Point',
-    description:
-      'Everyday stationery for Ponnurunni homes: notebooks, pens and tapes. Send a quick list on WhatsApp and collect it packed. Below MRP, no fixed minimum to ask.',
-    eyebrow: 'For Ponnurunni families and homes',
-    h1: 'Everyday notebooks, pens and tapes for Ponnurunni homes',
-    lead:
-      'For a home top-up, send a quick list on WhatsApp. Notebooks, pens, tapes and the rest of the household stationery are priced line by line, and the order is packed for you to collect.',
+    title: 'Stationery near Ponnurunni | Stationery Point',
+    description: 'Visit Stationery Point at Janatha Junction for everyday stationery, including pens, notebooks and tape.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery near Ponnurunni',
+    lead: 'Visit Stationery Point at Janatha Junction for everyday stationery, including pens, notebooks and tape.',
     waMessage: 'Hi Stationery Point, I am in Ponnurunni. Home list: ',
     directionsFrom: 'Ponnurunni, Vyttila, Kochi',
-    tilesHeading: 'Home top-ups from Ponnurunni',
+    localGuide: {
+      heading: 'Replacing everyday stationery',
+      items: [
+        'For a pen refill, send a clear photo of the refill and any model number printed on it.',
+        'For a notebook replacement, note the cover size, ruling and page count so the shop can check for a match.',
+      ],
+    },
+    tilesHeading: 'Everyday stationery',
     collections: ['notebooks', 'pens', 'tapes', 'colour-pencils', 'crayons', 'copier-paper'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'Can I send a small top-up list for the house?',
-        a: 'Yes. Send a short list on WhatsApp and we reply with a price for each line.',
-      },
-      {
-        q: 'Is there a minimum for a home order?',
-        a: 'No. There is no fixed minimum to ask. Send only the items you need.',
-      },
-      {
-        q: 'Can I send a handwritten list as a photo?',
-        a: 'Yes. Photos, PDFs and typed messages are all accepted on WhatsApp.',
-      },
-      {
-        q: 'How do I collect the order?',
-        a: 'We reply with prices and pack the order for collection at the shop in Vyttila. Free parking is available.',
-      },
-    ],
+    faqs: [FAQ.walkIn, FAQ.quote, FAQ.collection],
     related: ['stationery-shop-vyttila-nh-bypass', 'stationery-shop-thykoodam'],
     landingLinks: ['school-stationery-kochi', 'art-and-craft-supplies-kochi'],
   },
@@ -763,36 +615,24 @@ export const areaPages = [
     slug: 'stationery-shop-thammanam',
     area: 'Thammanam',
     navLabel: 'Thammanam',
-    title: 'Tapes, Pens and Paper for Thammanam Firms | Stationery Point',
-    description:
-      'Tapes, pens, copier paper and notebooks for small shops and businesses in Thammanam. GST invoice for office orders, no fixed minimum to ask. Send your list.',
-    eyebrow: 'For Thammanam shops and small businesses',
-    h1: 'Supplies for Thammanam shops and small businesses',
-    lead:
-      'Small shops and local businesses in Thammanam can buy their own supplies from one list: tapes, pens, copier paper and notebooks. Send it on WhatsApp and we reply with prices. Office and bulk orders get a GST invoice.',
+    title: 'Business stationery near Thammanam | Stationery Point',
+    description: 'Request a quote for copier paper, pens, notebooks and tape. GST invoices are available for office and bulk orders.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Business stationery near Thammanam',
+    lead: 'Request a quote for copier paper, pens, notebooks and tape. GST invoices are available for office and bulk orders.',
     waMessage: 'Hi Stationery Point, we run a small business in Thammanam. Our list: ',
     directionsFrom: 'Thammanam, Kochi',
-    tilesHeading: 'Business supplies for Thammanam shops',
+    localGuide: {
+      heading: 'Specifying packing supplies for a shop',
+      items: [
+        'If you use a tape dispenser, measure the roll width and check the core size of the roll it takes.',
+        'State whether you need clear or brown tape, and give the quantity in rolls or cartons so the shop can price the correct amount.',
+      ],
+    },
+    tilesHeading: 'Business supplies',
     collections: ['tapes', 'pens', 'copier-paper', 'notebooks', 'whiteboards'],
     rail: 'diaries',
-    faqs: [
-      {
-        q: 'Can a shop buy only a few items?',
-        a: 'Yes. Send the items you need, and we quote only those lines.',
-      },
-      {
-        q: 'Can the GST invoice be made out to our business name?',
-        a: 'Yes. Office and bulk orders get a GST invoice, and you can give your business name in the list.',
-      },
-      {
-        q: 'Can we buy notebooks for our accounts books?',
-        a: 'Yes. Send the notebook size and the count you need, and we reply with a price.',
-      },
-      {
-        q: 'Can a shop send its list in a PDF?',
-        a: 'Yes. A PDF, a photo or a typed list on WhatsApp is accepted, and we reply with prices.',
-      },
-    ],
+    faqs: [FAQ.quote, FAQ.gst, FAQ.collection],
     related: ['stationery-shop-vyttila-nh-bypass', 'stationery-palarivattom'],
     landingLinks: ['office-stationery-kochi', 'corporate-diaries-kochi'],
   },
@@ -800,38 +640,29 @@ export const areaPages = [
     slug: 'stationery-shop-janatha-road',
     area: 'Janatha Road',
     navLabel: 'Janatha Road',
-    title: 'Stationery Shop on Janatha Road, Vyttila | Stationery Point',
-    description:
-      'The stationery shop on Janatha Road, Vyttila: school, office and art supplies at Katti Tower, opposite Metro Pillar No. 837. Free parking. Send your list first.',
-    eyebrow: 'On Janatha Road, Vyttila',
-    h1: 'The stationery shop on Janatha Road: school, office and art supplies',
-    lead:
-      'Stationery Point is on Jr Janatha Road, at Ground Floor, Katti Tower, Janatha Junction, Vyttila. Walk in, or send your list on WhatsApp first. We carry school, office and art supplies, and pack the order for collection.',
+    title: 'Stationery shop on Janatha Road, Vyttila | Stationery Point',
+    description: 'Visit Stationery Point at Katti Tower for school, office and art supplies. The shop is on the ground floor, opposite Metro Pillar No. 837.',
+    eyebrow: 'Stationery Point, Vyttila',
+    h1: 'Stationery shop on Janatha Road, Vyttila',
+    lead: 'Visit Stationery Point at Katti Tower for school, office and art supplies. The shop is on the ground floor, opposite Metro Pillar No. 837.',
     waMessage: 'Hi Stationery Point, I am on Janatha Road. My list: ',
     directionsFrom: 'Vyttila Junction, Kochi',
-    localHeading: 'Finding the shop on Janatha Road',
-    routeHeading: 'Getting here',
-    tilesHeading: 'Everything the Janatha Road shop carries',
+    localGuide: {
+      heading: 'Finding the entrance',
+      items: [
+        'At Janatha Junction, match Metro Pillar No. 837 with Katti Tower on Jr Janatha Road. The shop is on the ground floor.',
+        'For directions from your current location, use the map on the contact page. The route above starts at Vyttila Junction.',
+      ],
+      source: {
+        label: 'Shop contact details and map',
+        href: '/contact',
+      },
+    },
+    localHeading: 'Directions from Vyttila Junction',
+    tilesHeading: 'School, office and art supplies',
     collections: ['school-bags', 'notebooks', 'copier-paper', 'sketch', 'craft-material', 'diaries'],
     rail: 'new',
-    faqs: [
-      {
-        q: 'How do I find the front door?',
-        a: 'Look for Katti Tower at Janatha Junction, opposite Metro Pillar No. 837. The shop is on the ground floor.',
-      },
-      {
-        q: 'Can I walk in without sending a list?',
-        a: 'Yes. You can walk in, or send your list on WhatsApp first so we can reply with prices before you come.',
-      },
-      {
-        q: 'Is parking free at the Janatha Road shop?',
-        a: 'Yes. There is free parking at the shop.',
-      },
-      {
-        q: 'Do you carry school, office and art supplies together?',
-        a: 'Yes. One list can have school stationery, office supplies and art material, and we reply with a price for each line.',
-      },
-    ],
+    faqs: [FAQ.walkIn, FAQ.parking, FAQ.quote],
     related: ['stationery-shop-vyttila-nh-bypass', 'stationery-shop-ponnurunni'],
     landingLinks: ['school-stationery-kochi', 'office-stationery-kochi'],
   },

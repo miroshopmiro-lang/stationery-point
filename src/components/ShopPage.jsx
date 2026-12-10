@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { STORE } from '../lib/utils';
 import { areaBySlug, directionsUrl } from '../data/areaPages';
-import { areaLocal } from '../data/areaLocal';
-import { landingBySlug, selectProducts, SITE_URL } from '../data/landingPages';
+import { areaDirections } from '../data/areaLocal';
+import { landingBySlug, NAP, selectProducts, SITE_URL } from '../data/landingPages';
 import { products } from '../data/productData';
 import CollectionCards from './CollectionCards';
 import ProductCard from './ProductCard';
@@ -42,7 +42,7 @@ export default function ShopPage({ page }) {
 
   const waHref = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(page.waMessage)}`;
   const isArea = Boolean(page.area);
-  const local = isArea ? areaLocal[page.slug] : null;
+  const directions = isArea ? areaDirections[page.slug] : null;
   const linkFor = (s) => areaBySlug[s] || landingBySlug[s];
   const nearby = [...(page.related || []), ...(page.landingLinks || [])]
     .map(linkFor)
@@ -83,7 +83,7 @@ export default function ShopPage({ page }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#25D366] hover:bg-[#3DE07D] text-[#053D1E] font-bold text-sm border border-white/60"
               >
-                <WhatsAppIcon className="w-5 h-5" /> Send your list
+                <WhatsAppIcon className="w-5 h-5" /> {isArea ? 'Request a quote' : 'Send your list'}
               </a>
               {isArea ? (
                 <a
@@ -92,7 +92,7 @@ export default function ShopPage({ page }) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center h-11 px-5 rounded-full border border-white/40 text-white font-semibold text-sm hover:bg-white hover:text-brand-dark"
                 >
-                  Directions from {page.area}
+                  Get directions
                 </a>
               ) : (
                 <Link
@@ -117,27 +117,26 @@ export default function ShopPage({ page }) {
         </div>
       </section>
 
-      {local && (
+      {directions && (
         <section className="py-10 sm:py-14 bg-white" aria-labelledby="area-local">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
             <div className="min-w-0">
               <h2 id="area-local" className="font-bold tracking-tight text-ink text-[20px] leading-[1.2] lg:text-[28px]">
-                {page.localHeading || `Coming from ${page.area}`}
+                {page.localHeading || `Directions from ${page.area}`}
               </h2>
-              <p className="mt-3 text-[15px] sm:text-base text-gray-700 leading-relaxed">{local.intro}</p>
-              <ul className="mt-4 space-y-3">
-                {local.facts.map((f) => (
-                  <li key={f} className="flex gap-3 text-[15px] text-gray-700 leading-relaxed">
-                    <span aria-hidden="true" className="mt-2 w-1.5 h-1.5 rounded-full bg-brand-primary shrink-0" />
-                    <span>{f}</span>
-                  </li>
+              <dl className="mt-4 space-y-3 text-[15px] text-gray-700 leading-relaxed">
+                {Object.entries(directions).map(([mode, instruction]) => (
+                  <div key={mode}>
+                    <dt className="font-semibold text-ink">{mode}</dt>
+                    <dd>{instruction}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
             <div className="rounded-lg bg-brand-soft p-5 sm:p-6 self-start min-w-0">
-              <h3 className="font-bold text-ink text-lg">{page.routeHeading || `Getting here from ${page.area}`}</h3>
-              <p className="mt-2 text-[15px] text-gray-700 leading-relaxed">{local.route}</p>
-              <p className="mt-3 text-sm text-gray-600">{STORE.landmark}</p>
+              <h3 className="font-bold text-ink text-lg">Shop address</h3>
+              <p className="mt-2 text-[15px] text-gray-700 leading-relaxed">{NAP.address}</p>
+              <p className="mt-3 text-sm text-gray-600">{NAP.landmark}</p>
               <a
                 href={directionsUrl(page.directionsFrom)}
                 target="_blank"
@@ -147,6 +146,22 @@ export default function ShopPage({ page }) {
                 Open directions in Google Maps
               </a>
             </div>
+          </div>
+        </section>
+      )}
+
+      {page.localGuide && (
+        <section className="bg-brand-soft py-8 sm:py-10" aria-labelledby="local-guide">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6">
+            <h2 id="local-guide" className="font-bold text-ink text-xl lg:text-2xl">{page.localGuide.heading}</h2>
+            <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-gray-700">
+              {page.localGuide.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            {page.localGuide.source && (
+              <a href={page.localGuide.source.href} className="mt-4 inline-block text-sm font-semibold text-brand-dark underline underline-offset-4">
+                {page.localGuide.source.label}
+              </a>
+            )}
           </div>
         </section>
       )}
@@ -194,7 +209,7 @@ export default function ShopPage({ page }) {
       <section className="py-10 sm:py-14 bg-white" aria-labelledby="area-faq">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 id="area-faq" className="font-bold tracking-tight text-ink text-[20px] lg:text-[28px] mb-4">
-            {isArea ? `Questions from ${page.area}` : 'Common questions'}
+            Common questions
           </h2>
           <div className="divide-y divide-gray-200 border-y border-gray-200">
             {page.faqs.map((f) => (

@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { areaBySlug } from '../data/areaPages';
-import { areaLocal } from '../data/areaLocal';
 import { areaGroups } from '../data/areaGroups';
 import { SITE_URL } from '../data/landingPages';
 import { STORE } from '../lib/utils';
@@ -35,8 +34,7 @@ export default function AreasPage() {
             <XmasStar />Areas we serve around Kochi
           </h1>
           <p className="mt-4 text-white/75 text-[15px] sm:text-lg leading-relaxed max-w-2xl">
-            One shop at Janatha Junction, Vyttila, between Elamkulam and Vyttila metro stations. Pick your area to see how to reach
-            us from there and what people nearby send us lists for.
+            Stationery Point is at Janatha Junction, Vyttila. Select your area for directions to the shop.
           </p>
           <p className="mt-4 text-sm text-brand-accent">{STORE.landmark}</p>
         </div>
@@ -58,10 +56,6 @@ export default function AreasPage() {
                       className="block h-full rounded-lg border border-hairline bg-white p-5 hover:border-brand-primary transition-colors"
                     >
                       <span className="font-bold text-ink text-lg">{p.navLabel}</span>
-                      <span className="block mt-1 text-sm text-gray-600 leading-relaxed">{areaLocal[slug]?.intro}</span>
-                      <span className="inline-block mt-3 text-sm font-semibold text-brand-primary underline underline-offset-4">
-                        Coming from {p.navLabel} &rarr;
-                      </span>
                     </Link>
                   </li>
                 );

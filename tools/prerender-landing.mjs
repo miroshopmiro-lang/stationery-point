@@ -121,10 +121,12 @@ console.log(`prerender-landing: wrote ${written} landing pages to dist/`);
 const collFile = JSON.parse(readFileSync(join(root, 'src', 'data', 'collections.json'), 'utf8'));
 const collById = new Map([...collFile.collections, ...(collFile.extra || [])].map((c) => [c.id, c]));
 const { areaPages, directionsUrl } = await import(pathToFileURL(join(root, 'src', 'data', 'areaPages.js')).href);
-const { areaLocal } = await import(pathToFileURL(join(root, 'src', 'data', 'areaLocal.js')).href);
+const { areaDirections } = await import(pathToFileURL(join(root, 'src', 'data', 'areaLocal.js')).href);
 const { areaGroups } = await import(pathToFileURL(join(root, 'src', 'data', 'areaGroups.js')).href);
 for (const page of areaPages) {
   const url = `${SITE_URL}/${page.slug}`;
+  const directions = Object.entries(areaDirections[page.slug]);
+  const guide = page.localGuide;
   let html = shell;
   const swap = (re, to) => {
     if (!re.test(html)) throw new Error(`prerender-landing: pattern not found for ${page.slug}: ${re}`);
@@ -135,13 +137,18 @@ for (const page of areaPages) {
   <p><a href="/">Home</a> / <a href="/areas-we-serve">Areas we serve</a> / ${esc(page.navLabel)}</p>
   <h1>${esc(page.h1)}</h1>
   <p>${esc(page.lead)}</p>
-  ${areaLocal[page.slug] ? `<section><h2>${esc(page.localHeading || `Coming from ${page.area}`)}</h2><p>${esc(areaLocal[page.slug].intro)}</p><ul>${areaLocal[page.slug].facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul><h3>${esc(page.routeHeading || `Getting here from ${page.area}`)}</h3><p>${esc(areaLocal[page.slug].route)}</p></section>` : ''}
+  <section><h2>${esc(page.localHeading || `Directions from ${page.area}`)}</h2><dl>${directions.map(([mode, instruction]) => `<dt>${esc(mode)}</dt><dd>${esc(instruction)}</dd>`).join('')}</dl><p><a href="${esc(directionsUrl(page.directionsFrom))}">Open directions in Google Maps</a></p></section>
+  ${guide ? `<section aria-labelledby="local-guide">
+    <h2 id="local-guide">${esc(guide.heading)}</h2>
+    <ul>${guide.items.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
+    ${guide.source ? `<p><a href="${esc(guide.source.href)}">${esc(guide.source.label)}</a></p>` : ''}
+  </section>` : ''}
   <section><h2>${esc(page.tilesHeading)}</h2><ul>${page.collections.map((id) => collById.get(id)).filter(Boolean).map((c) => `<li><a href="${esc(c.to)}">${esc(c.title)}</a></li>`).join('')}</ul></section>
-  <section><h2>Questions from ${esc(page.area)}</h2>${page.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>
+  <section><h2>Common questions</h2>${page.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>
   <section><h2>Visit the shop</h2>
     <p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p>
     <p>${esc(NAP.hours)}</p>
-    <p>Phone: <a href="tel:${esc(NAP.phoneTel)}">${esc(NAP.phoneDisplay)}</a> · <a href="${esc(directionsUrl(page.directionsFrom))}">Directions from ${esc(page.area)}</a></p>
+    <p>Phone: <a href="tel:${esc(NAP.phoneTel)}">${esc(NAP.phoneDisplay)}</a></p>
   </section>
 </main>`;
   const ld = JSON.stringify({
@@ -240,8 +247,8 @@ const routeBodies = {
 <main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <p><a href="/">Home</a> / Areas we serve</p>
   <h1>Areas we serve around Kochi</h1>
-  <p>One shop at Janatha Junction, Vyttila, between Elamkulam and Vyttila metro stations. Pick your area to see how to reach us from there.</p>
-  ${areaGroups.map((g) => `<section><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p><ul>${g.slugs.map((sl) => areaBySlugP[sl]).filter(Boolean).map((p) => `<li><a href="/${p.slug}">${esc(p.navLabel)}</a>: ${esc(areaLocal[p.slug]?.intro || '')}</li>`).join('')}</ul></section>`).join('\n  ')}
+  <p>Stationery Point is at Janatha Junction, Vyttila. Select your area for directions to the shop.</p>
+  ${areaGroups.map((g) => `<section><h2>${esc(g.title)}</h2><p>${esc(g.note)}</p><ul>${g.slugs.map((sl) => areaBySlugP[sl]).filter(Boolean).map((p) => `<li><a href="/${p.slug}">${esc(p.navLabel)}</a></li>`).join('')}</ul></section>`).join('\n  ')}
   <section><h2>Visit the shop</h2><p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p><p>${esc(NAP.hours)}</p></section>
 </main>`,
   catalog: `

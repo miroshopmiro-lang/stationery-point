@@ -10,8 +10,8 @@ export const AREAS_PATH = 'areas-we-serve';
 
 export const areaGroups = [
   {
-    title: 'Vyttila Junction and around',
-    note: 'The shop is at Janatha Junction, opposite Metro Pillar No. 837, the first junction on S.A. Road after Vyttila Junction heading towards Kadavanthra.',
+    title: 'Vyttila and nearby areas',
+    note: 'From Vyttila Junction, follow S.A. Road towards Kadavanthra to Janatha Junction.',
     slugs: [
       'stationery-shop-janatha-road',
       'stationery-shop-vyttila-nh-bypass',
@@ -21,8 +21,8 @@ export const areaGroups = [
     ],
   },
   {
-    title: 'Along S.A. Road, towards M.G. Road',
-    note: 'S.A. Road runs from M.G. Road through Kadavanthra and over Elamkulam Bridge to Janatha Junction.',
+    title: 'S.A. Road and Kadavanthra',
+    note: 'From Kadavanthra Junction, follow S.A. Road towards Vyttila to Janatha Junction.',
     slugs: [
       'stationery-shop-kadavanthra',
       'stationery-shop-gandhi-nagar',
@@ -33,8 +33,8 @@ export const areaGroups = [
     ],
   },
   {
-    title: 'North, along the NH 66 bypass and the metro',
-    note: 'The Kochi Bypass runs from Edappally down to Vyttila Junction. The metro from Edapally and Palarivattom stops at Elamkulam and Vyttila.',
+    title: 'North of Vyttila and Kakkanad',
+    note: 'The NH 66 bypass connects Edappally to Vyttila Junction. From Kakkanad, the Water Metro provides a connection to Vyttila.',
     slugs: [
       'stationery-shop-thammanam',
       'stationery-shop-vennala',
@@ -45,7 +45,7 @@ export const areaGroups = [
   },
   {
     title: 'South and east',
-    note: 'The bypass comes up from Kundannoor, and the metro from Thrippunithura runs through Petta and Thaikoodam to Vyttila.',
+    note: 'From Kundannoor, the NH 66 bypass runs north to Vyttila Junction. The metro from Thrippunithura and Petta stops at Vyttila.',
     slugs: [
       'stationery-shop-petta',
       'stationery-shop-chambakkara',
