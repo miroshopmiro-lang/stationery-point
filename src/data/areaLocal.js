@@ -1,4 +1,4 @@
-// Rail station names follow Kochi Metro Rail Limited: https://kochimetro.org/metro-stations/
+// Rail station names follow Kochi Metro Rail Limited: https://corporate.kochimetro.org/stations/<name>
 // Road references are in research/area-facts and the Kochi Comprehensive Mobility Plan.
 const fromVyttilaJunction = 'From Vyttila Junction, follow S.A. Road towards Kadavanthra to Janatha Junction.';
 const fromKadavanthra = 'From Kadavanthra Junction, follow S.A. Road towards Vyttila to Janatha Junction.';
@@ -64,7 +64,7 @@ export const areaDirections = {
   'school-stationery-pallimukku': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
   'stationery-shop-valanjambalam': { 'By road': 'Take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
   'stationery-shop-kathrikadavu': { 'By metro': 'Take the metro from Kaloor to Vyttila.' },
-  'stationery-shop-kaloor': { 'By metro': 'Take the metro from Kaloor or Jawaharlal Nehru Stadium to Vyttila.' },
+  'stationery-shop-kaloor': { 'By metro': 'Take the metro from Kaloor or J. L. N. Stadium to Vyttila.' },
   'office-stationery-kacheripady': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
   'stationery-shop-marine-drive': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
 };

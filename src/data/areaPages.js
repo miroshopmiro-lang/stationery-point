@@ -677,6 +677,18 @@ export const areaPages = [
     lead: 'Stationery Point is on S.A. Road at Janatha Junction, Vyttila, in Katti Tower. Offices along the road can send a supply list on WhatsApp for prices, with GST invoices for business orders.',
     waMessage: 'Hi Stationery Point, we are an office on S.A. Road. Our list: ',
     directionsFrom: 'S.A. Road, Kochi',
+    localGuide: {
+      heading: 'Sending one list for several departments',
+      items: [
+        'Write each department\'s items as a separate section of the list, so the quote can be split the same way.',
+        'Give the quantity in the unit you order in, for example reams of copier paper or boxes of pens.',
+        'Add the business name for the GST invoice.',
+      ],
+      source: {
+        label: 'Office stationery at Stationery Point',
+        href: '/office-stationery-kochi',
+      },
+    },
     tilesHeading: 'Office supplies',
     collections: ['copier-paper', 'pens', 'tapes', 'notebooks', 'whiteboards', 'diaries'],
     rail: 'diaries',
@@ -696,6 +708,18 @@ export const areaPages = [
     lead: 'Sketch books, brushes, colour pencils and craft material at Stationery Point, Janatha Junction, Vyttila. Send the list your art class gave you on WhatsApp for prices.',
     waMessage: 'Hi Stationery Point, I am near Manorama Junction. My art supplies list: ',
     directionsFrom: 'Manorama Junction, Kochi',
+    localGuide: {
+      heading: 'Checking a sketch book before buying',
+      items: [
+        'Check the size your class asks for, such as A4 or A3.',
+        'Check the paper weight in gsm if the list gives one. Watercolour work needs heavier paper than pencil sketching.',
+        'If a brand is named on the list, keep the brand name in your message so the shop can match it.',
+      ],
+      source: {
+        label: 'Art and craft supplies at Stationery Point',
+        href: '/art-and-craft-supplies-kochi',
+      },
+    },
     tilesHeading: 'Art and craft supplies',
     collections: ['sketch', 'brushes', 'colour-pencils', 'craft-material', 'crayons', 'notebooks'],
     rail: 'new',
@@ -715,6 +739,18 @@ export const areaPages = [
     lead: 'Send your child’s school stationery list to Stationery Point as a photo or PDF on WhatsApp. We reply with prices and availability, and you collect at Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, I am in Pallimukku. My child’s school list: ',
     directionsFrom: 'Pallimukku, Kochi',
+    localGuide: {
+      heading: 'Sending a photo of a school list',
+      items: [
+        'Photograph the whole page flat, in good light, so every line can be read.',
+        'Write the class at the top of your message.',
+        'Cross out anything you already have at home, so the quote covers only what you need.',
+      ],
+      source: {
+        label: 'School stationery at Stationery Point',
+        href: '/school-stationery-kochi',
+      },
+    },
     tilesHeading: 'School supplies',
     collections: ['notebooks', 'school-bags', 'pens', 'colour-pencils', 'crayons', 'tapes'],
     rail: 'new',
@@ -734,6 +770,18 @@ export const areaPages = [
     lead: 'Craft material, return gifts and party items at Stationery Point, Janatha Junction, Vyttila. Send the quantity and budget per gift on WhatsApp and we reply with what is in stock.',
     waMessage: 'Hi Stationery Point, I am in Valanjambalam. I need: ',
     directionsFrom: 'Valanjambalam, Kochi',
+    localGuide: {
+      heading: 'Choosing craft material for a school project',
+      items: [
+        'Note the size of the finished project, for example a chart or a model base.',
+        'Check what the base should be, such as chart paper, foam sheet or cardboard.',
+        'Ask which glue or tape suits that base before buying.',
+      ],
+      source: {
+        label: 'Art and craft supplies at Stationery Point',
+        href: '/art-and-craft-supplies-kochi',
+      },
+    },
     tilesHeading: 'Craft and gift supplies',
     collections: ['return-gifts', 'craft-material', 'crayons', 'colour-pencils', 'sketch', 'tapes'],
     rail: 'new',
@@ -753,6 +801,18 @@ export const areaPages = [
     lead: 'Notebooks, school bags, pens and colour pencils at Stationery Point, Vyttila. Send what you need on WhatsApp first, and we keep it ready for you to collect.',
     waMessage: 'Hi Stationery Point, I am in Kathrikadavu. Please keep ready: ',
     directionsFrom: 'Kathrikadavu, Kochi',
+    localGuide: {
+      heading: 'Keeping an order ready for collection',
+      items: [
+        'Send your list on WhatsApp and wait for the reply confirming availability and price.',
+        'Keep that reply open when you come to the shop, so the order can be found quickly.',
+        'The shop is open Monday to Saturday, 9:30 am to 8:00 pm, and closed on Sunday.',
+      ],
+      source: {
+        label: 'Shop contact details and map',
+        href: '/contact',
+      },
+    },
     tilesHeading: 'Back-to-school basics',
     collections: ['school-bags', 'notebooks', 'pens', 'colour-pencils', 'crayons', 'tapes'],
     rail: 'new',
@@ -772,6 +832,18 @@ export const areaPages = [
     lead: 'For Kaloor, the Stadium and Stadium Link Road: Stationery Point at Janatha Junction, Vyttila stocks notebooks, pens, sketch books and craft material. Send your list on WhatsApp before you travel.',
     waMessage: 'Hi Stationery Point, I am in Kaloor. My list: ',
     directionsFrom: 'Kaloor, Kochi',
+    localGuide: {
+      heading: 'Travelling from Kaloor by metro',
+      items: [
+        'Board at Kaloor or J. L. N. Stadium on a train towards Tripunithura and get off at Vyttila.',
+        'From Vyttila Junction, follow S.A. Road towards Kadavanthra to Janatha Junction.',
+        'The shop is on the ground floor of Katti Tower, opposite Metro Pillar No. 837.',
+      ],
+      source: {
+        label: 'Kochi Metro, Kaloor station',
+        href: 'https://corporate.kochimetro.org/stations/kaloor',
+      },
+    },
     tilesHeading: 'Stationery and art supplies',
     collections: ['notebooks', 'pens', 'sketch', 'colour-pencils', 'craft-material', 'copier-paper'],
     rail: 'new',
@@ -791,6 +863,18 @@ export const areaPages = [
     lead: 'Offices in Kacheripady can send a supply list with quantities on WhatsApp for a quote from Stationery Point, Vyttila. GST invoices are available, and delivery for corporate orders, T&C apply.',
     waMessage: 'Hi Stationery Point, we are an office in Kacheripady. Our list with quantities: ',
     directionsFrom: 'Kacheripady, Kochi',
+    localGuide: {
+      heading: 'Requesting a bulk quote with a GST invoice',
+      items: [
+        'Give the business name and GSTIN exactly as they should appear on the invoice.',
+        'List each item with its specification and quantity.',
+        'For corporate delivery, give the building name and ask the shop to confirm delivery for your order.',
+      ],
+      source: {
+        label: 'Wholesale stationery at Stationery Point',
+        href: '/wholesale-stationery-kochi',
+      },
+    },
     tilesHeading: 'Office and bulk supplies',
     collections: ['copier-paper', 'pens', 'tapes', 'whiteboards', 'notebooks', 'diaries'],
     rail: 'diaries',
@@ -810,6 +894,18 @@ export const areaPages = [
     lead: 'For offices on Marine Drive and along Queen’s Way: 2027 diaries with your company name (minimum 100) and everyday office stationery from Stationery Point, Janatha Junction, Vyttila.',
     waMessage: 'Hi Stationery Point, we are an office on Marine Drive. We need: ',
     directionsFrom: 'Marine Drive, Kochi',
+    localGuide: {
+      heading: 'Ordering diaries for an office team',
+      items: [
+        'Count the people who need a diary. The minimum order with a company name is 100.',
+        'Choose a model from the diaries page, and send the company name exactly as it should be printed.',
+        'Send the logo as a clear file, and give the date you need the diaries by so the shop can confirm the lead time.',
+      ],
+      source: {
+        label: '2027 diaries at Stationery Point',
+        href: '/corporate-diaries-kochi',
+      },
+    },
     tilesHeading: 'Office supplies and diaries',
     collections: ['diaries', 'copier-paper', 'pens', 'notebooks', 'whiteboards', 'tapes'],
     rail: 'diaries',
