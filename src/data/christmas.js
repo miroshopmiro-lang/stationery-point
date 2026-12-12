@@ -37,7 +37,7 @@ export const christmasGroups = [
 ];
 
 // The four homepage tiles ("Made for Christmas").
-export const homeTileIds = ['decorations', 'figurines', 'wreaths', 'wrap'];
+export const homeTileIds = ['candles', 'decorations', 'figurines', 'wreaths']; // wrap has its own hero slide
 
 // Everyday stock that makes a good present, by product id (already in the catalogue).
 export const giftIdeaIds = [11, 8, 7, 53, 29, 30, 79, 16, 41, 32, 74, 80];
