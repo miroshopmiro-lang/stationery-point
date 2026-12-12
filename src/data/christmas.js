@@ -27,6 +27,7 @@ export const CHRISTMAS_PATH = '/christmas';
 export const XMAS = { green: '#0F4D3A', greenDeep: '#0B3B2D', red: '#B3202E', gold: '#C9A24A' };
 
 export const christmasGroups = [
+  { id: 'candles', title: 'Candles', tile: '/christmas-2026/xmas-94-800.webp' },
   { id: 'decorations', title: 'Decorations', tile: '/christmas-2026/xmas-37-800.webp' },
   { id: 'figurines', title: 'Figurines', tile: '/christmas-2026/xmas-32-800.webp' },
   { id: 'ornaments', title: 'Tree ornaments', tile: '/christmas-2026/xmas-51-800.webp' },
@@ -42,10 +43,10 @@ export const homeTileIds = ['decorations', 'figurines', 'wreaths', 'wrap'];
 export const giftIdeaIds = [11, 8, 7, 53, 29, 30, 79, 16, 41, 32, 74, 80];
 
 export const christmasPage = {
-  title: 'Christmas Decorations, Gift Bags & Ribbons | Stationery Point, Vyttila',
+  title: 'Christmas Candles, Decorations & Gift Bags | Stationery Point, Vyttila',
   description:
-    'Christmas decorations, figurines, wreaths, tree ornaments, gift bags and ribbons at Stationery Point, Vyttila, Kochi. See the range, then WhatsApp us or visit the shop.',
+    'Christmas candles, decorations, figurines, wreaths, tree ornaments, gift bags and ribbons at Stationery Point, Vyttila, Kochi. See the range, then WhatsApp us or visit the shop.',
   h1: 'Christmas at Stationery Point',
   lead:
-    'Decorations, figurines, wreaths, tree ornaments, gift bags and ribbons, in the shop at Janatha Junction, Vyttila. Send us a WhatsApp with what you need and we will keep it ready.',
+    'Candles, decorations, figurines, wreaths, tree ornaments, gift bags and ribbons, in the shop at Janatha Junction, Vyttila. Send us a WhatsApp with what you need and we will keep it ready.',
 };

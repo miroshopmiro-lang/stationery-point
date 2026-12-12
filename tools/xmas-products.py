@@ -15,6 +15,7 @@ GROUP = {
     'Decorations': 'decorations', 'Figurines': 'figurines', 'Tree ornaments': 'ornaments',
     'Wreaths & garlands': 'wreaths', 'Gift bags & wrap': 'wrap', 'Ribbons': 'wrap',
     'Party & dress-up': 'party', 'Wall stickers': 'party', 'Other': 'party',
+    'Candles': 'candles',
 }
 
 def slug(s):
@@ -48,9 +49,9 @@ for d in draft:
     p = {
         'id': 200 + num,
         'name': d['name'],
-        'sourceDescription': d.get('label_text') or f'Sam photo {base}, 8 Dec 2026',
-        'brand': '',
-        'brandSource': 'none',
+        'sourceDescription': d.get('label_text') or (f'Sam photo {base}, 12 Dec 2026' if num > 75 else f'Sam photo {base}, 8 Dec 2026'),
+        'brand': d.get('brand') or '',
+        'brandSource': 'photo' if d.get('brand') else 'none',
         'category': 'christmas',
         'group': GROUP.get(d['group'], 'decorations'),
         'unit': 'NOS',
