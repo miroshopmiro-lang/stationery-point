@@ -59,4 +59,12 @@ export const areaDirections = {
     'By road': `Follow Thammanam Road towards Vyttila Junction. ${fromVyttilaJunction}`,
   },
   'stationery-shop-janatha-road': { 'By road': fromVyttilaJunction },
+  'stationery-shop-sa-road': { 'By road': 'Follow S.A. Road to Janatha Junction. The shop is in Katti Tower on Jr Janatha Road, opposite Metro Pillar No. 837.' },
+  'art-supplies-manorama-junction': { 'By road': 'From Manorama Junction, follow S.A. Road towards Vyttila through Kadavanthra Junction to Janatha Junction.' },
+  'school-stationery-pallimukku': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
+  'stationery-shop-valanjambalam': { 'By road': 'Take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
+  'stationery-shop-kathrikadavu': { 'By metro': 'Take the metro from Kaloor to Vyttila.' },
+  'stationery-shop-kaloor': { 'By metro': 'Take the metro from Kaloor or Jawaharlal Nehru Stadium to Vyttila.' },
+  'office-stationery-kacheripady': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
+  'stationery-shop-marine-drive': { 'By road': 'From M.G. Road, take S.A. Road towards Vyttila. Continue through Kadavanthra Junction to Janatha Junction.' },
 };

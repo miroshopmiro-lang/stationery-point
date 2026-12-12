@@ -207,7 +207,7 @@ if (missingChristmasImages.length) {
 
 const routes = [
   { path: 'christmas', title: christmasPage.title, description: christmasPage.description },
-  { path: 'areas-we-serve', title: 'Areas We Serve in Kochi | Stationery Point, Vyttila', description: 'Stationery Point at Janatha Junction, Vyttila: how to reach the shop from 22 parts of Kochi, by S.A. Road, the NH 66 bypass or the metro.' },
+  { path: 'areas-we-serve', title: 'Areas We Serve in Kochi | Stationery Point, Vyttila', description: 'Stationery Point at Janatha Junction, Vyttila: how to reach the shop from 30 parts of Kochi, by S.A. Road, the NH 66 bypass or the metro.' },
   {
     path: 'catalog',
     title: 'Stationery Catalogue | Stationery Point, Vyttila, Kochi',

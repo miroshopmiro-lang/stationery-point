@@ -54,6 +54,14 @@ export default function Footer() {
                 <a href={STORE.mapsLink} target="_blank" rel="noreferrer" className="hover:text-brand-accent transition-colors text-sm underline underline-offset-4">View Map</a>
               </li>
             </ul>
+            <iframe
+              title="Stationery Point on Google Maps"
+              src={STORE.mapsEmbed}
+              className="mt-5 block w-full h-44 rounded-lg border-0"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
           </div>
         </div>
         <nav aria-label="Local guides" className="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-white/75">
