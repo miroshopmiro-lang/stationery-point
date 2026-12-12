@@ -47,9 +47,9 @@ export const landingPages = [
     eyebrow: 'Bulk orders',
     collections: ['copier-paper', 'pens', 'notebooks', 'tapes', 'colour-pencils', 'craft-material'],
     navLabel: 'Wholesale stationery',
-    title: 'Wholesale Stationery in Kochi | Stationery Point, Vyttila',
+    title: 'Wholesale Stationery Shop in Kochi, Below MRP | Stationery Point',
     description:
-      'Wholesale stationery in Kochi: Stationery Point in Vyttila offers volume pricing below MRP and GST invoices for schools and offices. WhatsApp us.',
+      'Wholesale stationery in Vyttila, Kochi: volume prices below MRP for schools and offices, with GST invoices. Send your list on WhatsApp for a quote.',
     h1: 'Wholesale stationery in Kochi',
     lead:
       'Stationery Point is a stationery and art supplies store at Janatha Junction, Vyttila. If you buy in volume for a school, an office, an institution or your own shop, we give volume pricing below MRP and a GST invoice.',
@@ -99,9 +99,9 @@ export const landingPages = [
     eyebrow: 'For offices',
     collections: ['copier-paper', 'pens', 'whiteboards', 'tapes', 'notebooks', 'diaries'],
     navLabel: 'Office stationery',
-    title: 'Office Stationery Supplier in Kochi | Stationery Point',
+    title: 'Office Stationery Shop in Vyttila, Kochi | Stationery Point',
     description:
-      'Office stationery in Kochi: copier paper, files, staplers, tape, markers and printer ink at Stationery Point, Vyttila. Volume pricing and GST invoices.',
+      'Office stationery in Vyttila, Kochi: copier paper, files, staplers, tape, markers and printer ink. Volume pricing and GST invoices. Send your list on WhatsApp.',
     h1: 'Office stationery in Kochi',
     lead:
       'Everything an office runs through in a month, from one shop in Vyttila: copier paper, tape, staplers, markers, whiteboards and printer ink, priced below MRP with a GST invoice for bulk orders.',
@@ -141,9 +141,9 @@ export const landingPages = [
     eyebrow: 'Art & craft',
     collections: ['colour-pencils', 'sketch', 'brushes', 'crayons', 'craft-material', 'notebooks'],
     navLabel: 'Art & craft supplies',
-    title: 'Art & Craft Supplies in Kochi | Stationery Point',
+    title: 'Art & Craft Shop in Vyttila, Kochi | Stationery Point',
     description:
-      'Art and craft supplies in Vyttila, Kochi: acrylics, sketchbooks, canvas, colours and craft tools from Camel, DOMS and Faber-Castell, all below MRP.',
+      'Art and craft shop at Janatha Junction, Vyttila, Kochi: acrylics, sketchbooks, canvas, colours and craft tools from Camel, DOMS and Faber-Castell, below MRP.',
     h1: 'Art and craft supplies in Kochi',
     lead:
       'A shop for students, hobby artists and craft projects at Janatha Junction, Vyttila. Colours, sketch books, canvas, brushes and craft material from the brands art students ask for, priced below MRP.',
