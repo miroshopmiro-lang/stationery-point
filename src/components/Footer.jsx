@@ -4,13 +4,14 @@ import { STORE, waLink } from '../lib/utils';
 import { useActiveCategories } from '../data/catalog';
 import { landingPages } from '../data/landingPages';
 import { PhoneIcon, WhatsAppIcon, InstagramIcon } from './icons';
+import { CookieSettingsButton } from './Tracking';
 import { isXmas } from '../data/christmas';
 import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 
 export default function Footer() {
   const activeCategories = useActiveCategories();
   return (
-    <footer className="bg-brand-primary text-white mt-10">
+    <footer data-track-place="footer" className="bg-brand-primary text-white mt-10">
       <CandyStripe />
       {isXmas && (
         <div className="border-b border-white/10">
@@ -73,6 +74,7 @@ export default function Footer() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/60">
           <Link to="/privacy" className="hover:text-brand-accent transition-colors underline underline-offset-4">Privacy Policy</Link>
           <Link to="/terms" className="hover:text-brand-accent transition-colors underline underline-offset-4">Terms of Use</Link>
+          <CookieSettingsButton className="hover:text-brand-accent transition-colors underline underline-offset-4" />
         </div>
         <p className="mt-4 text-center text-xs text-white/50">© {new Date().getFullYear()} Stationery Point, Kochi. All rights reserved.</p>
       </div>

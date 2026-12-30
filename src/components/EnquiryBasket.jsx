@@ -69,6 +69,7 @@ export default function EnquiryBasket() {
               id="enquiry-basket-panel"
               ref={panelRef}
               role="dialog"
+              data-track-place="my_list"
               aria-modal="true"
               aria-label="Your enquiry list"
               initial={reduce ? false : { y: 40, opacity: 0 }}
@@ -138,6 +139,8 @@ export default function EnquiryBasket() {
               <div className="px-5 py-4 border-t border-gray-100 flex flex-col gap-2">
                 <a
                   href={waListLink(items)}
+                  data-track-intent="saved_list"
+                  data-track-count={items.length}
                   target="_blank"
                   rel="noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white font-bold py-3.5 hover:bg-[#1da851] transition-colors"

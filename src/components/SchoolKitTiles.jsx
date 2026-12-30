@@ -98,7 +98,7 @@ export default function SchoolKitTiles() {
   const { heading, subheading, tiles } = kitData;
 
   return (
-    <section aria-labelledby="kit-tiles-heading" className="bg-white">
+    <section data-track-place="school_kit_tiles" aria-labelledby="kit-tiles-heading" className="bg-white">
       <div className="max-w-[1280px] mx-auto px-4 py-8 lg:px-8 lg:py-14">
         {/* Uppercase, centred heading, smiggle's treatment for this block. */}
         <h2

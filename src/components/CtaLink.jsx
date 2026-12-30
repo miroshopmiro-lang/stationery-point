@@ -13,7 +13,7 @@ export default function CtaLink({ to, nav = false, className, children, ...rest 
     if (!WA_ENQUIRIES[key]) throw new Error(`Unknown WhatsApp enquiry "${key}"`);
     const cls = typeof className === 'function' ? className({ isActive: false }) : className;
     return (
-      <a href={waEnquiry(key)} target="_blank" rel="noopener noreferrer" className={cls} {...rest}>
+      <a href={waEnquiry(key)} data-track-intent={key.replace('-', '_')} target="_blank" rel="noopener noreferrer" className={cls} {...rest}>
         {children}
       </a>
     );

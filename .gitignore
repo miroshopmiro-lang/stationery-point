@@ -20,3 +20,7 @@ public/**/*-800.webp
 !public/christmas-2026/*-480.webp
 !public/christmas-2026/*-800.webp
 public/hero/_backup*/
+
+# Builds used by tools/test-tracking.mjs
+dist-test/
+dist-live/

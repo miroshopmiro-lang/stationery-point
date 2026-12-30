@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { STORE, WEB3FORMS_KEY } from '../lib/utils';
+import { track } from '../lib/tracking';
 import { PhoneIcon, WhatsAppIcon, InstagramIcon } from './icons';
 
 export default function Contact() {
@@ -58,6 +59,7 @@ export default function Contact() {
     if (!checkForm()) return;
     const msg = `Hi Stationery Point, my name is ${form.name}.\nPhone: ${form.phone}\nEmail: ${form.email || 'N/A'}\n\n${form.message}`;
     setStatus('Opening WhatsApp…');
+    track('whatsapp_click', { placement: 'contact_form', intent: 'contact_form' }); // never the form's contents
     setDirty(false);
     window.open(`https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
   };
@@ -85,6 +87,7 @@ export default function Contact() {
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
       setMail('sent');
+      track('email_enquiry_sent', { placement: 'contact_form' });
       setStatus('Enquiry sent. We will get back to you soon.');
       setDirty(false);
       setForm({ name: '', phone: '', email: '', message: '', botcheck: false });
@@ -107,7 +110,7 @@ export default function Contact() {
       </div>
 
       {/* Quick actions: most customers just want to message or call. */}
-      <div className="grid grid-cols-2 gap-3 mb-6 sm:mb-8 lg:max-w-md">
+      <div data-track-place="contact_top" className="grid grid-cols-2 gap-3 mb-6 sm:mb-8 lg:max-w-md">
         <a href={`https://wa.me/${STORE.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white font-semibold py-3 hover:bg-[#1da851] transition-colors">
           <WhatsAppIcon className="w-5 h-5" /> WhatsApp
         </a>
@@ -168,7 +171,7 @@ export default function Contact() {
         </form>
 
         {/* Visit us */}
-        <div className="min-w-0 lg:order-1 rounded-2xl bg-white border border-gray-100 shadow-soft overflow-hidden">
+        <div data-track-place="contact_visit" className="min-w-0 lg:order-1 rounded-2xl bg-white border border-gray-100 shadow-soft overflow-hidden">
           <iframe title="Stationery Point location on Google Maps" src={STORE.mapsEmbed} className="block w-full h-48 sm:h-64 border-0" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
           <div className="p-5 sm:p-8">
             <h2 className="text-2xl font-bold">Visit Us</h2>

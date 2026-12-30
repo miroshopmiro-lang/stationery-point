@@ -55,7 +55,7 @@ export default function ShopPage({ page }) {
       {/* Christmas 2026: invites Google visitors to the Christmas homepage. Remove after 6 Jan. */}
       <ChristmasWelcome area={isArea ? page.area : null} />
       {/* Hero: the real shop, not generated art. */}
-      <section className="bg-brand-dark text-white">
+      <section data-track-place="page_top" className="bg-brand-dark text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="text-xs text-white/50 mb-4">
@@ -79,6 +79,7 @@ export default function ShopPage({ page }) {
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href={waHref}
+                data-track-intent={isArea ? 'area_quote' : 'guide_list'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#25D366] hover:bg-[#3DE07D] text-[#053D1E] font-bold text-sm border border-white/60"
@@ -118,7 +119,7 @@ export default function ShopPage({ page }) {
       </section>
 
       {directions && (
-        <section className="py-10 sm:py-14 bg-white" aria-labelledby="area-local">
+        <section data-track-place="area_directions" className="py-10 sm:py-14 bg-white" aria-labelledby="area-local">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
             <div className="min-w-0">
               <h2 id="area-local" className="font-bold tracking-tight text-ink text-[20px] leading-[1.2] lg:text-[28px]">
@@ -151,7 +152,7 @@ export default function ShopPage({ page }) {
       )}
 
       {page.localGuide && (
-        <section className="bg-brand-soft py-8 sm:py-10" aria-labelledby="local-guide">
+        <section data-track-place="local_guide" className="bg-brand-soft py-8 sm:py-10" aria-labelledby="local-guide">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <h2 id="local-guide" className="font-bold text-ink text-xl lg:text-2xl">{page.localGuide.heading}</h2>
             <ul className="mt-3 max-w-3xl list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-gray-700">

@@ -60,6 +60,8 @@ export default function ChristmasPage() {
 
         <a
           href={waEnquiry('christmas')}
+          data-track-place="page_top"
+          data-track-intent="christmas"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-2 min-h-[44px] rounded-full bg-[#25D366] hover:bg-[#3DE07D] text-[#053D1E] font-bold px-5 text-[14px] transition-colors duration-text ease-ref focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F4D3A]"

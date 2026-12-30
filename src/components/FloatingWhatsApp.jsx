@@ -9,6 +9,7 @@ export default function FloatingWhatsApp() {
     <motion.a
       href={waLink()}
       target="_blank"
+      data-track-place="floating_button"
       rel="noreferrer"
       initial={reduce ? false : { scale: 0 }}
       animate={{ scale: 1 }}

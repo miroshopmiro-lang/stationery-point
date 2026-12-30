@@ -57,6 +57,7 @@ export default function SendListModal({ open, onClose }) {
           />
           <motion.div
             role="dialog"
+            data-track-place="send_list_popup"
             aria-modal="true"
             aria-labelledby="send-list-title"
             tabIndex={-1}
@@ -94,6 +95,8 @@ export default function SendListModal({ open, onClose }) {
               {count > 0 && (
                 <a
                   href={waListLink(items)}
+                  data-track-intent="saved_list"
+                  data-track-count={items.length}
                   target="_blank"
                   rel="noreferrer"
                   onClick={onClose}

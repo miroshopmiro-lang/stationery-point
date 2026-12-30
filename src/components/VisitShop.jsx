@@ -10,7 +10,7 @@ import { XmasStar, PineSprig, CandyStripe } from './SeasonMarks';
 // Uses the genuine photograph of the shop, not generated art.
 export default function VisitShop() {
   return (
-    <section className="relative py-12 sm:py-16 bg-brand-dark text-white">
+    <section data-track-place="visit_shop" className="relative py-12 sm:py-16 bg-brand-dark text-white">
       <PineSprig className="absolute right-3 top-3 w-20 h-12 sm:w-28 sm:h-16 opacity-90" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
         <div className="rounded overflow-hidden shadow-2xl border border-white/10">

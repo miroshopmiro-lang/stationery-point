@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Fuse from 'fuse.js';
@@ -6,6 +6,7 @@ import { categories } from '../data/productData';
 import { useProducts, useActiveCategories } from '../data/catalog';
 import { SearchIcon, WhatsAppIcon } from './icons';
 import { STORE } from '../lib/utils';
+import { track } from '../lib/tracking';
 import ProductCard from './ProductCard';
 import CategoryCard from './CategoryCard';
 
@@ -63,6 +64,22 @@ export default function Catalog() {
     const pool = q ? productFuse.search(q).map((r) => r.item) : products;
     return pool.filter((p) => active === 'all' || active === 'everything' || p.category === active);
   }, [active, query, products, productFuse]);
+
+  // Counts a search once typing pauses, and whether it found anything. The words are never
+  // sent. Refining the same search ("pen" to "pencil") stays one search.
+  const counted = useRef('');
+  const q = query.trim().toLowerCase();
+  const found = filtered.length > 0;
+  useEffect(() => {
+    const same = counted.current && (q.startsWith(counted.current) || counted.current.startsWith(q));
+    if (!q) counted.current = '';
+    if (q.length < 2 || same) return undefined;
+    const t = setTimeout(() => {
+      counted.current = q;
+      track('catalog_search', { results: found ? 'found' : 'none' });
+    }, 1200);
+    return () => clearTimeout(t);
+  }, [q, found]);
 
   // Jags-style browsing: the catalog landing shows category cards; a chosen
   // category (or a search) shows the product grid.
@@ -208,6 +225,8 @@ export default function Catalog() {
                     ? `Hi Stationery Point, I'm looking for: ${query.trim()}. Could you confirm if you have this in stock and the price?`
                     : 'Hi Stationery Point, I have a question about your products.'
                 )}`}
+                data-track-place="empty_result"
+                data-track-intent="item_question"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 px-6 py-3 bg-[#25D366] text-[#053D1E] font-bold rounded-full shadow-md hover:bg-[#3DE07D] transition-colors text-sm"

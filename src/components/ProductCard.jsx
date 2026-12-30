@@ -1,5 +1,6 @@
 import React from 'react';
 import { waLink } from '../lib/utils';
+import { trackFrom } from '../lib/tracking';
 import { useEnquiryList, productKey } from '../context/EnquiryListContext';
 import { WhatsAppIcon, PlusIcon, MinusIcon } from './icons';
 import SmartImage from './SmartImage';
@@ -44,7 +45,12 @@ export default function ProductCard({ product }) {
   const savingPct = hasBothPrices ? Math.round((saving / Number(product.mrp)) * 100) : 0;
 
   return (
-    <article className="relative flex flex-col w-full h-full bg-white" style={{ paddingBottom: 44 }}>
+    <article
+      data-track-place="product_card"
+      data-track-item={key}
+      data-track-item-name={product.name}
+      data-track-item-category={product.category}
+      className="relative flex flex-col w-full h-full bg-white" style={{ paddingBottom: 44 }}>
       {/* Plain neutral-grey square media, no border, no radius, flyingtiger's tile. */}
       <div className="relative aspect-square bg-bed">
         {product.image ? (
@@ -111,7 +117,7 @@ export default function ProductCard({ product }) {
         {qty === 0 ? (
           <button
             type="button"
-            onClick={() => add(product)}
+            onClick={(e) => { add(product); trackFrom(e.currentTarget, 'add_to_list'); }}
             aria-label={`Add ${product.name} to enquiry list`}
             className="flex-1 inline-flex items-center justify-center gap-1.5 h-11
                        bg-brand-primary text-white text-[13px] font-semibold

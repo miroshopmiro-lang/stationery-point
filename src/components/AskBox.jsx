@@ -40,6 +40,7 @@ function SingleMatch({ query }) {
       )}
       <a
         href={match.waFallback}
+        data-track-intent="item_question"
         target="_blank"
         rel="noreferrer"
         className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white font-bold px-4 py-3 text-sm hover:bg-[#1da851] transition-colors shadow-sm"
@@ -70,6 +71,8 @@ function ListMatch({ text }) {
       </p>
       <a
         href={waLink}
+        data-track-intent="typed_list"
+        data-track-count={total}
         target="_blank"
         rel="noreferrer"
         className="flex items-center justify-center gap-2 rounded-xl bg-[#25D366] text-white font-bold px-4 py-3 text-sm hover:bg-[#1da851] transition-colors shadow-sm"
@@ -193,7 +196,7 @@ export default function AskBox({ variant = 'hero', defaultMode = 'single' }) {
       {mode === 'list' && value.trim() && (
         <p className="mt-2 text-[11px] text-white/60 px-1">
           Have a photo or PDF instead? Skip the typing and attach it straight in{' '}
-          <a href={`https://wa.me/${STORE.whatsapp}`} target="_blank" rel="noreferrer" className="underline">WhatsApp</a>.
+          <a href={`https://wa.me/${STORE.whatsapp}`} data-track-intent="photo_list" target="_blank" rel="noreferrer" className="underline">WhatsApp</a>.
         </p>
       )}
     </div>

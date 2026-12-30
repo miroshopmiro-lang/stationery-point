@@ -121,7 +121,7 @@ export default function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white">
+    <header data-track-place="header" className="sticky top-0 z-50 bg-white">
       {/* 1, Announcement bar. flyingtiger.com: full-bleed dark, 34px @375, centred white text. */}
       {noticeOpen && (
         <div
@@ -310,7 +310,7 @@ export default function Header() {
              Party & occasions, Accessories, Last Chance, Shop all, Inspiration.
              So: horizontal category nav at desktop, hamburger at phone width. Ours lists the
              real categories rather than padding the count to match theirs. */}
-      <nav aria-label="Categories" className="hidden lg:block border-b border-hairline bg-white">
+      <nav aria-label="Categories" data-track-place="category_bar" className="hidden lg:block border-b border-hairline bg-white">
         <ul className="max-w-[1280px] mx-auto px-8 flex items-center justify-center gap-1 xl:gap-2">
           {categoryNav.map((c) => (
             <li key={c.label}>

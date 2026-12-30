@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { STORE, waLink } from '../lib/utils';
+import { trackingConfigured } from '../lib/tracking';
+import { CookieSettingsButton } from './Tracking';
 
 /*
  * PRIVACY POLICY, 17 Sep 2026. Audited against the actual codebase before writing a word:
@@ -10,8 +12,12 @@ import { STORE, waLink } from '../lib/utils';
  *   - EnquiryListContext.jsx persists the "My List" enquiry basket to localStorage only -
  *     device-side, never transmitted to us or anyone else until the visitor taps "Send
  *     List on WhatsApp", which is the same wa.me deep-link pattern.
- *   - No analytics, ad-pixel, or tracking script anywhere in the codebase (checked index.html
- *     and every component for gtag/fbq/GA/etc, none present).
+ *   - 30 Dec 2026: Cloudflare Web Analytics IS live. Cloudflare injects its beacon at the edge,
+ *     so it is not in this codebase; the old "no analytics" line was wrong. It sets no cookies
+ *     and does not log query strings (developers.cloudflare.com/web-analytics/faq).
+ *   - 30 Dec 2026: Google Analytics 4 (src/lib/tracking.js) loads only after Accept, and only
+ *     when GA4_ID is set in src/config-tracking.js. `trackingConfigured` below adds and removes
+ *     its text, so the page stays true either way.
  *   - Third parties actually loaded: Google Fonts (index.html), Google Maps embed
  *     (Contact.jsx iframe), and WhatsApp/Instagram as outbound links the visitor clicks.
  *   - No file upload field anywhere on the site.
@@ -23,7 +29,7 @@ export default function PrivacyPolicy() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       <p className="text-sm font-medium text-gray-400 mb-2">Legal</p>
       <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Privacy Policy</h1>
-      <p className="mt-4 text-gray-500">Last updated: 10 October 2026</p>
+      <p className="mt-4 text-gray-500">Last updated: 30 December 2026</p>
 
       <div className="mt-10 flex flex-col gap-8 text-gray-700 leading-relaxed">
         <section>
@@ -38,16 +44,28 @@ export default function PrivacyPolicy() {
 
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">2. What we collect</h2>
-          <p>We only collect the details you choose to provide through two features:</p>
+          <p>We only collect personal details you choose to provide through two features:</p>
           <ul className="mt-2 list-disc pl-5 flex flex-col gap-1">
             <li><strong>Contact form</strong>: Your name, phone number, email (optional), and your message.</li>
             <li><strong>"My List" enquiry basket</strong>: The names and quantities of products you add while browsing.</li>
           </ul>
+          <p className="mt-2">
+            We also count visits to the site, using Cloudflare Web Analytics. It records the page opened, the site
+            you came from, your country, your device and browser type, and how fast the page loaded. It uses no cookies.
+          </p>
+          {trackingConfigured && (
+            <p className="mt-2">
+              If you accept cookies, Google Analytics also records the pages and product categories you open, which
+              buttons you tap (such as WhatsApp, Call or Get directions), the product a button belongs to, whether a
+              search found anything, your approximate location, and your device and browser type. We do not send it
+              your name, phone number, email, messages, lists or search words.
+            </p>
+          )}
         </section>
 
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">3. How these features work</h2>
-          <p>Nothing on this site is automatically submitted to a server.</p>
+          <p>Nothing you type into the form or your list is automatically submitted to a server.</p>
           <p className="mt-2">
             The Contact form's "Send on WhatsApp" button opens a WhatsApp chat to our business number with your
             message pre-filled. It is only sent when you personally tap send inside WhatsApp.
@@ -61,7 +79,7 @@ export default function PrivacyPolicy() {
 
         <section>
           <h2 className="text-xl font-bold text-gray-900 mb-2">4. Why we use your information</h2>
-          <p>We use your details solely to respond to your enquiries, confirm stock and pricing, or assist you with an order. Nothing else.</p>
+          <p>We use your details solely to respond to your enquiries, confirm stock and pricing, or assist you with an order. We use visit counts to see how the site is used and to improve it.</p>
         </section>
 
         <section>
@@ -70,17 +88,42 @@ export default function PrivacyPolicy() {
             <li><strong>WhatsApp (Meta Platforms, Inc.)</strong>: Once you send a message from your personal WhatsApp app to us.</li>
             <li><strong>Your email provider</strong>: Only if you choose to use the "Send via Email" option.</li>
             <li><strong>Google Fonts</strong>: Loads the typeface used on this site; Google may log that request per its own privacy policies.</li>
-            <li><strong>Google Maps</strong>: The map embedded on our Contact page is loaded from Google.</li>
+            <li><strong>Google Maps</strong>: The maps in our footer and on our Contact page are loaded from Google, which may set its own cookies in them.</li>
+            <li><strong>Cloudflare</strong>: Hosts this site and counts visits, as described above.</li>
+            {trackingConfigured && (
+              <li>
+                <strong>Google Analytics</strong>: Only if you accept cookies. Google processes this data for us, and
+                may do so outside India. See{' '}
+                <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer" className="text-brand-primary underline underline-offset-4">how Google uses it</a>.
+              </li>
+            )}
           </ul>
           <p className="mt-2">
-            We do not run analytics or ad-tracking scripts, and we never sell or share your details with third parties.
+            We do not run ad-tracking scripts, and we never sell your details.
           </p>
         </section>
 
-        <section>
+        <section id="cookies" className="scroll-mt-40">
           <h2 className="text-xl font-bold text-gray-900 mb-2">6. Cookies</h2>
-          <p>
-            This site does not set cookies. Your "My List" basket is saved using your browser's local storage simply
+          {trackingConfigured ? (
+            <>
+              <p>
+                This site sets no cookies unless you tap Accept on the cookie notice. If you do, Google Analytics sets
+                two cookies (their names start with <code>_ga</code>) that tell one visit from another. They last up to
+                12 months. The site works the same if you decline.
+              </p>
+              <p className="mt-2">
+                You can change your choice at any time with the <CookieSettingsButton fallback="Cookie settings" className="text-brand-primary underline underline-offset-4" />{' '}
+                link at the bottom of every page. Choosing Decline stops Google Analytics and deletes its cookies from
+                your browser. We remember your choice in your browser for 12 months. If you are under 18, please choose
+                Decline.
+              </p>
+            </>
+          ) : (
+            <p>This site does not set cookies.</p>
+          )}
+          <p className="mt-2">
+            Your "My List" basket is saved using your browser's local storage simply
             to remember your items between visits on the same device. It stays on your device, is never sent to us
             or anyone else, and you can clear it at any time using the "Clear list" button or by clearing your
             browser's site data.
@@ -99,6 +142,9 @@ export default function PrivacyPolicy() {
             longer where GST and billing records require it for completed orders. Your "My List" basket lives
             exclusively in your browser's local storage and is never received by us unless you choose to send it.
           </p>
+          {trackingConfigured && (
+            <p className="mt-2">Google Analytics keeps the detailed records for up to 14 months. The totals in our reports are kept longer.</p>
+          )}
         </section>
 
         <section>
@@ -107,6 +153,8 @@ export default function PrivacyPolicy() {
             Under the Digital Personal Data Protection Act, 2023, you have the right to ask us to access, correct, or
             delete any personal data you have shared with us via WhatsApp or email. Simply message or call us using
             the contact details provided above.
+            {trackingConfigured && ' You can withdraw your consent to analytics cookies yourself, as described in section 6.'}{' '}
+            If we do not resolve a complaint, you may take it to the Data Protection Board of India.
           </p>
         </section>
 

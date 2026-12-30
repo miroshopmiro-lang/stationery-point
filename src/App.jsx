@@ -17,6 +17,7 @@ import AreaPage, { areaRoutes } from './components/AreaPage';
 import AreasPage from './components/AreasPage';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import EnquiryBasket from './components/EnquiryBasket';
+import { RouteTracker, CookieNotice } from './components/Tracking';
 import { EnquiryListProvider } from './context/EnquiryListContext';
 
 function ScrollToTop() {
@@ -40,6 +41,7 @@ export default function App() {
       <BrowserRouter>
         <EnquiryListProvider>
           <ScrollToTop />
+          <RouteTracker />
           <div className="flex flex-col min-h-screen bg-[var(--bg-color)]">
             <Header />
             {/* Christmas 2026, remove after the season with the route below. */}
@@ -65,6 +67,7 @@ export default function App() {
             <Footer />
             <EnquiryBasket />
             <FloatingWhatsApp />
+            <CookieNotice />
           </div>
         </EnquiryListProvider>
       </BrowserRouter>

@@ -120,7 +120,7 @@ function PromoTile({ tile, index }) {
 export default function PromoTiles({ only }) {
   const shown = only ? tiles.filter((t) => t.id === only) : tiles;
   return (
-    <section aria-label="Services" className="bg-white">
+    <section data-track-place="service_tile" aria-label="Services" className="bg-white">
       <div className="max-w-[1280px] mx-auto px-4 py-8 lg:px-8 lg:py-14 grid gap-4 lg:gap-6">
         {shown.map((t, i) => (
           <PromoTile key={t.id} tile={t} index={i} />
