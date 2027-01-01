@@ -179,34 +179,16 @@ console.log(`prerender-landing: wrote ${areaPages.length} area pages to dist/`);
 
 // The app's other routes get their own shell too. Without one, /catalog, /about and /contact
 // serve index.html with the homepage canonical, and Google folds them into the homepage.
-// Christmas 2026 page (remove after the season).
-const { christmasPage, christmasGroups } = await import(pathToFileURL(join(root, 'src', 'data', 'christmas.js')).href);
-
-const christmasImages = new Set(christmasGroups.map((group) => group.tile));
-for (const { image } of products) {
-  if (!image?.startsWith('/christmas-2026/')) continue;
-  christmasImages.add(image);
-  christmasImages.add(image.replace(/\.webp$/, '-480.webp'));
-  christmasImages.add(image.replace(/\.webp$/, '-800.webp'));
-}
-const christmasCategoryImage = categories.find((category) => category.id === 'christmas')?.image;
-if (christmasCategoryImage) {
-  christmasImages.add(christmasCategoryImage);
-  christmasImages.add(christmasCategoryImage.replace(/\.webp$/, '-600.webp'));
-}
-for (const { image, imageMobile, _season } of collFile.hero) {
-  if (_season && image?.startsWith('/hero/hero-xmas-')) {
-    christmasImages.add(image);
-    if (imageMobile) christmasImages.add(imageMobile);
-  }
-}
-const missingChristmasImages = [...christmasImages].filter((image) => !existsSync(join(dist, image)));
-if (missingChristmasImages.length) {
-  throw new Error(`Missing Christmas images in dist:\n${missingChristmasImages.join('\n')}`);
+// Candles from the Christmas photo batch are still sold: their photos must be in the build.
+const batchImages = products
+  .filter((p) => p.image?.startsWith('/christmas-2026/'))
+  .flatMap(({ image }) => ['.webp', '-480.webp', '-800.webp'].map((end) => image.replace(/\.webp$/, end)));
+const missingImages = batchImages.filter((image) => !existsSync(join(dist, image)));
+if (missingImages.length) {
+  throw new Error(`Missing product images in dist:\n${missingImages.join('\n')}`);
 }
 
 const routes = [
-  { path: 'christmas', title: christmasPage.title, description: christmasPage.description },
   { path: 'areas-we-serve', title: 'Areas We Serve in Kochi | Stationery Point, Vyttila', description: 'Stationery Point at Janatha Junction, Vyttila: how to reach the shop from 30 parts of Kochi, by S.A. Road, the NH 66 bypass or the metro.' },
   {
     path: 'catalog',
@@ -226,23 +208,8 @@ const routes = [
   { path: 'privacy', title: 'Privacy Policy | Stationery Point', description: 'How Stationery Point handles the details you send through this website.' },
   { path: 'terms', title: 'Terms of Use | Stationery Point, Vyttila', description: 'Terms of use for the Stationery Point website: enquiries, prices and stock, and delivery.' },
 ];
-const xmasBody = () => {
-  const xp = products.filter((p) => p.category === 'christmas');
-  const groups = christmasGroups
-    .map((g) => ({ g, items: xp.filter((p) => p.group === g.id) }))
-    .filter((x) => x.items.length);
-  return `
-<main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
-  <h1>${esc(christmasPage.h1)}</h1>
-  <p>${esc(christmasPage.lead)}</p>
-  ${groups.map(({ g, items }) => `<section><h2>${esc(g.title)}</h2><ul>${items.map((p) => `<li>${esc(p.name)}</li>`).join('')}</ul></section>`).join('\n  ')}
-  <section><h2>Visit the shop</h2><p>${esc(NAP.name)}<br>${esc(NAP.address)}<br>${esc(NAP.landmark)}</p><p>${esc(NAP.hours)}</p></section>
-  <p><a href="/">Home</a> · <a href="/catalog">Catalogue</a> · <a href="/contact">Contact</a></p>
-</main>`;
-};
 const areaBySlugP = Object.fromEntries(areaPages.map((p) => [p.slug, p]));
 const routeBodies = {
-  christmas: xmasBody(),
   'areas-we-serve': `
 <main id="main-content" class="static-page" style="max-width:960px;margin:0 auto;padding:24px 16px;font-family:Poppins,system-ui,sans-serif;color:#1c1a3a">
   <p><a href="/">Home</a> / Areas we serve</p>

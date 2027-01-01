@@ -2,6 +2,9 @@
 # Its deep links (/admin/structure/product/...) must get the studio's index.html, not the site's.
 /admin/* /admin/index.html 200
 
+# The Christmas page is seasonal: temporary redirect, it comes back next season.
+/christmas / 302
+
 # SPA fallback: deep links (/catalog, /new-arrivals, refreshes) serve the app.
 # Real files (including /admin/static/*) are served before redirects are evaluated.
 /* /index.html 200

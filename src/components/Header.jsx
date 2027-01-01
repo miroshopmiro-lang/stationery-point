@@ -26,8 +26,6 @@ import { isXmas } from '../data/christmas';
 
 const nav = [
   { to: '/', label: 'Home' },
-  // Christmas 2026: first, like hobbycraft and smiggle. Remove after the season.
-  { to: '/christmas', label: 'Christmas' },
   { to: '/catalog', label: 'Shop Catalog' },
   { to: '/corporate-diaries-kochi', label: '2027 Diaries' },
   { to: '/about', label: 'About Us' },
@@ -39,8 +37,6 @@ const nav = [
 const categoryNav = [
   // Was ?collection=school-kits, nothing reads that param, so it silently rendered the
   // whole catalogue. No kit SKU exists yet, so it goes to the enquiry flow.
-  // Christmas 2026: first item, as on hobbycraft.co.uk and smiggle. Remove after the season.
-  { label: 'Christmas', to: '/christmas' },
   { label: 'School kits', to: 'wa:school-kits' },
   { label: 'Stationery', to: '/catalog?category=stationery' },
   { label: 'Art supplies', to: '/catalog?category=art-supplies' },

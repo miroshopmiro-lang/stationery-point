@@ -75,7 +75,6 @@ async function open(browser, view, site) {
   };
   watch(page);
   ctx.on('page', (p) => { if (p !== page) p.close().catch(() => {}); });
-  await page.addInitScript(() => sessionStorage.setItem('sp-xmas-welcome-seen', '1'));
   // tel: links would open a dialler prompt; count the tap, skip the navigation.
   await page.addInitScript(() => addEventListener('click', (e) => { if (e.target.closest?.('a[href^="tel:"]')) e.preventDefault(); }));
   const go = (path) => page.goto(site.base + path, { waitUntil: 'load' });
@@ -149,9 +148,6 @@ async function journey(browser, view, site, choice) {
     await page.getByRole('button', { name: 'Menu' }).locator('visible=true').first().click();
     await page.locator('#main-menu').getByRole('link', { name, exact: true }).click(); await wait(400);
   };
-  await menu('Christmas'); want.push('page_view /christmas', 'view_category christmas');
-  await page.getByRole('button', { name: 'Candles', exact: true }).click(); await wait(300); want.push('view_category christmas_candles');
-  await tap('[data-track-place="page_top"] a[href*="wa.me"], a[data-track-place="page_top"]'); want.push('whatsapp_click page_top christmas');
   await tap('footer a[href="/areas-we-serve"]'); await wait(300); want.push('page_view /areas-we-serve');
   await tap('main a[href="/stationery-shop-maradu"]'); await wait(300); want.push('page_view /stationery-shop-maradu');
   await tap('[data-track-place="page_top"] a[href*="wa.me"]'); want.push('whatsapp_click page_top area_quote');

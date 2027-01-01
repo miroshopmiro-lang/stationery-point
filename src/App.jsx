@@ -1,11 +1,9 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { prefersReducedMotion } from './lib/utils';
 import Header from './components/Header';
 import Footer from './components/Footer';
-import ChristmasBar from './components/ChristmasBar';
-import ChristmasPage from './components/ChristmasPage';
 import Home from './components/Home';
 import Catalog from './components/Catalog';
 import About from './components/About';
@@ -44,12 +42,10 @@ export default function App() {
           <RouteTracker />
           <div className="flex flex-col min-h-screen bg-[var(--bg-color)]">
             <Header />
-            {/* Christmas 2026, remove after the season with the route below. */}
-            <ChristmasBar />
             <main id="main-content" className="flex-grow">
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/christmas" element={<ChristmasPage />} />
+                <Route path="/christmas" element={<Navigate to="/" replace />} />
                 <Route path="/areas-we-serve" element={<AreasPage />} />
                 <Route path="/catalog" element={<Catalog />} />
                 <Route path="/about" element={<About />} />

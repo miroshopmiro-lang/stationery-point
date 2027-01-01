@@ -16,7 +16,6 @@ import { GA4_ID, TRACKED_HOSTS, TRACK_ANY_HOST, CONSENT_DAYS } from '../config-t
 import { areaBySlug } from '../data/areaPages';
 import { landingBySlug } from '../data/landingPages';
 import { categories } from '../data/productData';
-import { christmasGroups } from '../data/christmas';
 
 const CONSENT_KEY = 'sp-analytics-consent';
 const TEAM_KEY = 'sp-team-device';
@@ -132,7 +131,6 @@ function stopAnalytics() {
 const FIXED_PAGES = {
   '/': ['home', 'Home'],
   '/catalog': ['catalog', 'Shop Catalog'],
-  '/christmas': ['christmas', 'Christmas'],
   '/areas-we-serve': ['areas_list', 'Areas we serve'],
   '/about': ['about', 'About Us'],
   '/contact': ['contact', 'Contact Store'],
@@ -174,14 +172,9 @@ function cleanReferrer() {
 const landing = trackingEnabled ? { query: campaignQuery(), referrer: cleanReferrer() } : null;
 
 const CATEGORY_IDS = new Set(categories.map((c) => c.id));
-const GROUP_IDS = new Set(christmasGroups.map((g) => g.id));
 
 function categoryOf(page, search) {
   const params = new URLSearchParams(search);
-  if (page.type === 'christmas') {
-    const g = params.get('group');
-    return GROUP_IDS.has(g) ? `christmas_${g}` : 'christmas';
-  }
   if (page.type !== 'catalog') return null;
   const c = params.get('category');
   if (c === 'everything') return 'all_products';

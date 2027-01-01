@@ -13,7 +13,6 @@ import SendListSection from './SendListSection';
 import Testimonials from './Testimonials';
 import VisitShop from './VisitShop';
 import { WhatsAppIcon } from './icons';
-import ChristmasWelcome from './ChristmasWelcome';
 
 // One layout for every page people land on from Google (4 Nov 2026): the area pages
 // (src/data/areaPages.js) and the guide pages (src/data/landingPages.js). Built from the
@@ -52,8 +51,6 @@ export default function ShopPage({ page }) {
 
   return (
     <div>
-      {/* Christmas 2026: invites Google visitors to the Christmas homepage. Remove after 6 Jan. */}
-      <ChristmasWelcome area={isArea ? page.area : null} />
       {/* Hero: the real shop, not generated art. */}
       <section data-track-place="page_top" className="bg-brand-dark text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 lg:py-14 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
