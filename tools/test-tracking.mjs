@@ -251,6 +251,25 @@ async function liveHost(browser, dir) {
   await t.ctx.close(); site.server.close();
 }
 
+// The X never means yes: first visit = decline; reopened from the footer = keep the earlier choice.
+async function closing(browser, site) {
+  const t = await open(browser, 'phone', site);
+  const notice = t.page.locator('[aria-label="Cookie notice"]');
+  const close = t.page.getByRole('button', { name: 'Close cookie notice' });
+  const saved = () => t.page.evaluate(() => Object.values(localStorage).join().match(/"choice":"(\w+)"/)?.[1]);
+  const pad = () => t.page.evaluate(() => parseFloat(getComputedStyle(document.body).paddingBottom));
+  await t.go('/'); await notice.waitFor(); await t.wait(400);
+  const box = await notice.boundingBox();
+  check('notice: full width, flush with the bottom, page makes room', box.x === 0 && Math.round(box.y + box.height) === 812 && Math.abs(await pad() - box.height) < 1.5, JSON.stringify([box, await pad()]));
+  await close.click(); await t.wait(1500);
+  check('X on a first visit: same as Decline', (await saved()) === 'denied' && t.google.length === 0 && !(await t.ctx.cookies()).length && (await notice.count()) === 0 && (await pad()) === 0);
+  const settings = t.page.locator('footer button:has-text("Cookie settings")');
+  await settings.click(); await t.page.getByRole('button', { name: 'Accept', exact: true }).click(); await t.wait(1500);
+  await settings.click(); await close.click(); await t.wait(500);
+  check('X after Accept: keeps Accept', (await saved()) === 'granted' && (await t.ctx.cookies()).length > 0 && (await notice.count()) === 0);
+  await t.ctx.close();
+}
+
 // Every outside link on every page must say where it sits.
 async function placements(browser, site) {
   const xml = readFileSync('public/sitemap.xml', 'utf8');
@@ -287,6 +306,7 @@ const all = {
   'decline-phone': () => journey(browser, 'phone', withId, 'decline'),
   'no-id': () => noId(browser, plain),
   returning: () => returning(browser, withId),
+  closing: () => closing(browser, withId),
   'live-host': () => liveHost(browser, 'dist-live'),
   links: () => placements(browser, withId),
 };

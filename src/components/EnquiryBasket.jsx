@@ -39,7 +39,7 @@ export default function EnquiryBasket() {
         animate={{ scale: 1 }}
         whileHover={reduce ? undefined : { scale: 1.05 }}
         className="fixed bottom-6 left-6 z-50 flex items-center gap-2 rounded-full bg-brand-primary text-white font-bold pl-4 pr-5 py-3.5 shadow-soft hover:bg-brand-dark transition-colors"
-        style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom))', left: 'calc(1.5rem + env(safe-area-inset-left))' }}
+        style={{ bottom: 'calc(1.5rem + env(safe-area-inset-bottom) + var(--notice-h, 0px))', left: 'calc(1.5rem + env(safe-area-inset-left))' }}
         aria-expanded={open}
         aria-controls="enquiry-basket-panel"
         aria-label={`Open enquiry list, ${count} item${count !== 1 ? 's' : ''}`}

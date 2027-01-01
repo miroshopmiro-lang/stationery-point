@@ -69,6 +69,11 @@ export function openCookieSettings() {
   emit();
 }
 
+export function closeCookieSettings() {
+  settingsOpen = false;
+  emit();
+}
+
 export function setConsent(choice) {
   if (!trackingEnabled) return;
   if (choice === 'denied') stopAnalytics();
