@@ -3,10 +3,13 @@
  * Tests the tracking in a real browser, against a real build, with the site's own CSP applied.
  *
  * Needs three builds, each `npm run build` then a rename (Git Bash):
- *   VITE_GA4_ID=G-TESTSTAT01 VITE_TRACKING_ANY_HOST=1 npm run build && mv dist dist-test
- *   VITE_GA4_ID=G-TESTSTAT01 npm run build && mv dist dist-live      # exactly the go-live setup
- *   npm run build                                                    # no ID
+ *   VITE_TRACKING_ANY_HOST=1 npm run build && mv dist dist-test
+ *   npm run build && mv dist dist-live      # exactly the go-live setup
+ *   VITE_GA4_ID= npm run build                                       # no ID
  *   node tools/test-tracking.mjs
+ *
+ * Use the real ID, not a made-up one: the settings of the Google tag itself (tagmanager.google.com,
+ * GTM-MNHJFT5P) change what is sent, and a made-up ID does not have them.
  *
  * Google's real gtag.js is loaded, but every measurement request is caught here and answered
  * locally, so nothing reaches Google and the payloads we read are exactly what would be sent.

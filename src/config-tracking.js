@@ -10,7 +10,7 @@
  */
 const env = import.meta.env || {};
 
-export const GA4_ID = env.VITE_GA4_ID || '';
+export const GA4_ID = env.VITE_GA4_ID ?? 'G-GCRTNMEQ4B';
 
 // Only the real domain counts. Localhost and Cloudflare preview links never reach the reports.
 export const TRACKED_HOSTS = ['stationerypoint.in'];

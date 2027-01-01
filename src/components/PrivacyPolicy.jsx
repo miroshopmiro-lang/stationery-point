@@ -29,7 +29,7 @@ export default function PrivacyPolicy() {
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
       <p className="text-sm font-medium text-gray-400 mb-2">Legal</p>
       <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Privacy Policy</h1>
-      <p className="mt-4 text-gray-500">Last updated: 30 December 2026</p>
+      <p className="mt-4 text-gray-500">Last updated: 1 January 2027</p>
 
       <div className="mt-10 flex flex-col gap-8 text-gray-700 leading-relaxed">
         <section>
